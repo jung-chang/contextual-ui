@@ -15,7 +15,13 @@ Contextual UI is maintained by jung-chang. It is a modified fork of [anh-chu/pas
 ## Install
 
 ```bash
-paseo plugin add ~/dev/contextual-ui
+paseo plugin add git:jung-chang/contextual-ui
+```
+
+Or from a local clone:
+
+```bash
+paseo plugin add ./contextual-ui
 ```
 
 Requires Paseo 0.14.0 or later.

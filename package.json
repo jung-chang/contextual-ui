@@ -10,6 +10,12 @@
     "inline-ui"
   ],
   "author": "jung-chang",
+  "homepage": "https://github.com/jung-chang/contextual-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jung-chang/contextual-ui.git"
+  },
+  "bugs": "https://github.com/jung-chang/contextual-ui/issues",
   "license": "Apache-2.0",
   "files": [
     "paseo-plugin.json",
