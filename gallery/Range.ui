@@ -1,0 +1,7 @@
+Card("Q3 forecast", [
+  Range([
+    {name: "Revenue", low: 410, likely: 470, high: 540, target: 500},
+    {name: "Costs", low: 300, likely: 330, high: 380},
+    {name: "Profit", low: 40, likely: 140, high: 240, note: "Wide: depends on the enterprise deal closing"}
+  ], "k$")
+])

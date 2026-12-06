@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { ComponentName } from "../shared/core/catalog";
 import type { Props } from "../shared/logic/values";
+import { Assumptions, Claims, Quadrant, Range } from "./components/communicate";
 import {
   Badge,
   Callout,
@@ -183,6 +184,10 @@ export const RENDERERS = {
   Provenance,
   Acceptance,
   Transcript,
+  Assumptions,
+  Claims,
+  Quadrant,
+  Range,
 } satisfies Record<ComponentName, ComponentType<{ props: Props }>>;
 
 registerRenderers(RENDERERS, ButtonGroup);

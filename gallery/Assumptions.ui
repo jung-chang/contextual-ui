@@ -1,0 +1,8 @@
+Card("Before I migrate the billing tables", [
+  Assumptions([
+    {text: "Target is the staging database, not production", why: "DATABASE_URL in .env points at staging"},
+    {text: "Old invoices (before 2024) can stay in the legacy table"},
+    {text: "A 5-minute write freeze tonight is acceptable", why: "Traffic is lowest 02:00–03:00 UTC"},
+    "Use the existing migration tool (drizzle-kit)"
+  ])
+])

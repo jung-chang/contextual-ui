@@ -130,6 +130,18 @@ export const COMPONENTS = {
     params: [{ name: "name", kind: "string" }, tone],
     summary: "lucide name",
   },
+  Assumptions: {
+    group: "Content",
+    params: [{ name: "items", kind: "list" }, { name: "title", kind: "string", optional: true }],
+    summary:
+      "what you are taking as given before you act: strings or {text, why?}; the user confirms or corrects each, queued into their reply",
+  },
+  Claims: {
+    group: "Content",
+    params: [{ name: "items", kind: "list" }],
+    summary:
+      "conclusions marked by how sure you are: [{text, confidence: verified|likely|guess, evidence?, file?, line?}]; verified only for what you checked, with the evidence",
+  },
   KeyValue: {
     group: "Content",
     params: [{ name: "pairs", kind: "any" }],
@@ -166,6 +178,22 @@ export const COMPONENTS = {
       { name: "stacked", kind: "boolean", optional: true },
     ],
     summary: "series: numbers or {name: numbers | {values, tone}}; leave tone out so series take the theme's chart colours; scatter: labels are the x values; heatmap: one series per row",
+  },
+  Quadrant: {
+    group: "Data",
+    params: [
+      { name: "items", kind: "list" },
+      { name: "x", kind: "string" },
+      { name: "y", kind: "string" },
+      { name: "corners", kind: "any", optional: true },
+    ],
+    summary:
+      "options on two measures, as a 2x2: items [{label, x, y, note?, tone?}] (scores 1-5, 0-10 or 0-100 keep the midline at middling); x, y: axis names; corners [topLeft, topRight, bottomLeft, bottomRight] names, e.g. impact vs effort",
+  },
+  Range: {
+    group: "Data",
+    params: [{ name: "items", kind: "list" }, { name: "unit", kind: "string", optional: true }],
+    summary: "uncertain numbers on one axis: [{name, low, high, likely?, actual?, target?, note?}]: forecasts, estimates, price ranges",
   },
   Sparkline: {
     group: "Data",

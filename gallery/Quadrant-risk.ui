@@ -1,0 +1,8 @@
+Card("Launch risks", [
+  Quadrant([
+    {label: "Payment outage", x: 2, y: 5, tone: "bad"},
+    {label: "Email deliverability", x: 4, y: 3, tone: "warn"},
+    {label: "Slow first load", x: 4, y: 2},
+    {label: "Data loss", x: 1, y: 5, tone: "bad"}
+  ], "Likelihood", "Severity", {topLeft: "Plan for it", topRight: "Act now", bottomLeft: "Accept", bottomRight: "Monitor"})
+])

@@ -1,5 +1,6 @@
 // A static markdown rendering of an evaluated UI for clients that cannot run
 // it (mobile app, notifications, CLI): readable on a phone, no HTML.
+import { CONFIDENCE_LABEL, quadrantAxis, quadrantOf, readAssumptions, readClaims, readCorners, readQuadrant, readRanges } from "./communicate";
 import type { LoadedData } from "./data";
 import { acceptanceVerdict, cellsLine, checkLabel, isCellGap, isGap, needsPlaces, ownerContradiction, readAcceptance, type Check, type Evidence as AcceptanceEvidence } from "./acceptance";
 import { conditionDifferences, conditionsWarning, readCompare, type CompareImage } from "./compare";
@@ -419,6 +420,55 @@ function calendarMarkdown(label: string, days: Value | undefined): string {
 function block(node: UiNode): string {
   const props = node.props;
   switch (node.type) {
+    case "Assumptions": {
+      const read = readAssumptions(props.items);
+      if (!read.ok) return `_(${read.error})_`;
+      const title = inline(props.title).trim() || "Assuming";
+      return labelledLines(title, read.items.map((a) => `- ${a.text}${a.why === "" ? "" : ` _(${a.why})_`}`));
+    }
+    case "Claims": {
+      const read = readClaims(props.items);
+      if (!read.ok) return `_(${read.error})_`;
+      return read.items
+        .map((c) => {
+          const where = c.file === "" ? "" : ` (${c.file}${c.line === null ? "" : `:${c.line}`})`;
+          const evidence = c.evidence.length === 0 ? "" : ` — ${c.evidence.join("; ")}`;
+          return `- **${CONFIDENCE_LABEL[c.confidence]}:** ${c.text}${where}${evidence}`;
+        })
+        .join("\n");
+    }
+    case "Quadrant": {
+      const read = readQuadrant(props.items);
+      if (!read.ok) return `_(${read.error})_`;
+      const xName = inline(props.x).trim() || "x";
+      const yName = inline(props.y).trim() || "y";
+      const corners = readCorners(props.corners);
+      const xa = quadrantAxis(read.items.map((i) => i.x));
+      const ya = quadrantAxis(read.items.map((i) => i.y));
+      return labelledLines(
+        `${yName} vs ${xName}`,
+        read.items.map((i) => {
+          const corner = corners[quadrantOf(i, xa, ya)];
+          return `- ${i.label || "—"}: ${xName} ${i.x}, ${yName} ${i.y}${corner === "" ? "" : ` → ${corner}`}${i.note === "" ? "" : ` (${i.note})`}`;
+        }),
+      );
+    }
+    case "Range": {
+      const read = readRanges(props.items);
+      if (!read.ok) return `_(${read.error})_`;
+      const unit = inline(props.unit).trim();
+      const u = (v: number) => (unit === "" ? String(v) : `${v} ${unit}`);
+      return read.items
+        .map((r) => {
+          const extra = [
+            r.likely === null ? "" : `likely ${u(r.likely)}`,
+            r.actual === null ? "" : `actual ${u(r.actual)}`,
+            r.target === null ? "" : `target ${u(r.target)}`,
+          ].filter((x) => x !== "");
+          return `- ${r.name || "—"}: ${u(r.low)}–${u(r.high)}${extra.length === 0 ? "" : ` (${extra.join(", ")})`}${r.note === "" ? "" : ` — ${r.note}`}`;
+        })
+        .join("\n");
+    }
     case "Card": {
       const title = inline(props.title);
       return paragraphs([title === "" ? "" : `**${title}**`, ...blocks(children(props.children), false)]);

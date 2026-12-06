@@ -1,0 +1,7 @@
+Card("Why checkout times out", [
+  Claims([
+    {text: "The timeout comes from the payment client, not the database", confidence: "verified", file: "src/payments/client.ts", line: 42, evidence: "Reproduced: curl to /checkout hangs 30s at createIntent()"},
+    {text: "The 30s timeout started with the SDK upgrade to 14.2", confidence: "likely", evidence: "Started the day of PR #812; changelog lists a new default timeout"},
+    {text: "Only EU cards are affected", confidence: "guess", evidence: "3 of 3 reports are EU, but that is a small sample"}
+  ])
+])

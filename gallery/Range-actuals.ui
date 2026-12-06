@@ -1,0 +1,7 @@
+Card("Estimates vs actuals", [
+  Range([
+    {name: "Auth rewrite", low: 3, likely: 5, high: 8, actual: 6},
+    {name: "Billing export", low: 1, likely: 2, high: 3, actual: 4.5},
+    {name: "Search index", low: 2, likely: 3, high: 6, actual: 2.5}
+  ], "days")
+])

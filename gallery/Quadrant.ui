@@ -1,0 +1,9 @@
+Card("What to build next", [
+  Quadrant([
+    {label: "Dark mode", x: 2, y: 4, note: "Most requested in the survey"},
+    {label: "SSO", x: 4, y: 5, note: "Blocks two enterprise deals"},
+    {label: "CSV export", x: 1.5, y: 2.5},
+    {label: "Offline mode", x: 5, y: 3},
+    {label: "Faster search", x: 3, y: 4.5, tone: "good"}
+  ], "Effort", "Impact", ["Quick wins", "Big bets", "Fill-ins", "Money pits"])
+])
