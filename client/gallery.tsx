@@ -1,3 +1,4 @@
+import { RADIUS, TEXT, toShadcnTheme } from "./theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import {
   useRpc,
@@ -42,7 +43,7 @@ export function GallerySidebarItem({ currentScreen, openScreen }: PluginSidebarI
   return (
     <SidebarRow
       icon="LayoutGrid"
-      label="Gen-UI Gallery"
+      label="Contextual UI Gallery"
       active={currentScreen?.screenId === "gallery"}
       onPress={() => openScreen({ screenId: "gallery" })}
     />
@@ -54,7 +55,7 @@ export function GalleryScreen(
 ) {
   return (
     <GalleryBody
-      theme={props.theme}
+      theme={toShadcnTheme(props.theme)}
       compact={props.layout.compact}
       platform={props.layout.platform}
       playAudio={props.playAudio}
@@ -68,7 +69,7 @@ export function GalleryWorkspacePanel(
 ) {
   return (
     <GalleryBody
-      theme={props.theme}
+      theme={toShadcnTheme(props.theme)}
       compact={props.layout.compact}
       platform={props.layout.platform}
       playAudio={props.playAudio}
@@ -155,7 +156,7 @@ function GalleryBody({
           <Text style={{ color: theme.colors.foreground, fontSize: compact ? 18 : 22, fontWeight: "700" }}>
             Contextual UI Gallery
           </Text>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
             {COMPONENT_COUNT} components in 10 groups · {files.length} live examples
           </Text>
         </View>
@@ -169,15 +170,15 @@ function GalleryBody({
                 style={{
                   paddingHorizontal: 12,
                   paddingVertical: 6,
-                  borderRadius: 8,
+                  borderRadius: RADIUS.md,
                   backgroundColor: active ? theme.colors.accent : theme.colors.surface1,
                 }}
               >
                 <Text
                   style={{
                     color: active ? theme.colors.accentForeground : theme.colors.foreground,
-                    fontSize: 12.5,
-                    fontWeight: "600",
+                    fontSize: TEXT.xs,
+                    fontWeight: "500",
                     textTransform: "capitalize",
                   }}
                 >
@@ -191,7 +192,7 @@ function GalleryBody({
 
       {mode === "playground" ? (
         <View style={{ gap: 12 }}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
             Edit the ```ui spec below and interact with the live preview:
           </Text>
           <TextInput
@@ -200,13 +201,13 @@ function GalleryBody({
             onChangeText={setPlaygroundCode}
             style={{
               minHeight: 160,
-              borderRadius: 10,
+              borderRadius: RADIUS.lg,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface1,
               color: theme.colors.foreground,
               fontFamily: "monospace",
-              fontSize: 12.5,
+              fontSize: TEXT.xs,
               padding: 12,
               textAlignVertical: "top",
             }}
@@ -236,14 +237,14 @@ function GalleryBody({
               placeholder={`Search ${COMPONENT_COUNT} components (e.g. Chart, Diagram, Map, Decision, Kanban)…`}
               placeholderTextColor={theme.colors.foregroundMuted}
               style={{
-                borderRadius: 8,
+                borderRadius: RADIUS.md,
                 borderWidth: StyleSheet.hairlineWidth,
                 borderColor: theme.colors.border,
                 backgroundColor: theme.colors.surface1,
                 color: theme.colors.foreground,
                 paddingHorizontal: 12,
                 paddingVertical: 8,
-                fontSize: 13,
+                fontSize: TEXT.sm,
               }}
             />
 
@@ -262,7 +263,7 @@ function GalleryBody({
                       style={{
                         paddingHorizontal: 10,
                         paddingVertical: 6,
-                        borderRadius: 999,
+                        borderRadius: RADIUS.full,
                         backgroundColor: active ? theme.colors.accent : theme.colors.surface1,
                         borderWidth: StyleSheet.hairlineWidth,
                         borderColor: active ? theme.colors.foregroundMuted : theme.colors.border,
@@ -271,7 +272,7 @@ function GalleryBody({
                       <Text
                         style={{
                           color: active ? theme.colors.accentForeground : theme.colors.foreground,
-                          fontSize: 12,
+                          fontSize: TEXT.xs,
                           fontWeight: active ? "600" : "400",
                         }}
                       >
@@ -293,7 +294,7 @@ function GalleryBody({
                     style={{
                       paddingHorizontal: 8,
                       paddingVertical: 4,
-                      borderRadius: 6,
+                      borderRadius: RADIUS.md,
                       backgroundColor: active ? theme.colors.surface2 : "transparent",
                       borderWidth: StyleSheet.hairlineWidth,
                       borderColor: active ? theme.colors.foregroundMuted : theme.colors.border,
@@ -302,7 +303,7 @@ function GalleryBody({
                     <Text
                       style={{
                         color: active ? theme.colors.foreground : theme.colors.foregroundMuted,
-                        fontSize: 11.5,
+                        fontSize: TEXT.xs,
                         fontFamily: "monospace",
                       }}
                     >
@@ -358,17 +359,17 @@ function GalleryComponentSection({
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ color: theme.colors.foreground, fontSize: 15, fontWeight: "700" }}>{name}</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "700" }}>{name}</Text>
           <Text
             selectable
-            style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontFamily: "monospace" }}
+            style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}
           >
             {componentSignature(name)}
           </Text>
         </View>
         {files.length > 1 ? (
           <Pressable onPress={() => setExpandedAll((e) => !e)}>
-            <Text style={{ color: theme.colors.accent, fontSize: 12 }}>
+            <Text style={{ color: theme.colors.accent, fontSize: TEXT.xs }}>
               {expandedAll ? "Show primary example" : `Show all ${files.length} examples`}
             </Text>
           </Pressable>
@@ -422,13 +423,13 @@ function GalleryExampleCard({
       <View
         style={{
           padding: 12,
-          borderRadius: 10,
+          borderRadius: RADIUS.lg,
           backgroundColor: theme.colors.surface1,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Loading {file}…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Loading {file}…</Text>
       </View>
     );
   }

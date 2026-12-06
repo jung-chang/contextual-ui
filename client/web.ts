@@ -1,3 +1,4 @@
+import { FONT_SANS, RADIUS, toShadcnTheme } from "./theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { Platform } from "react-native";
 
@@ -89,7 +90,7 @@ const CSP =
 
 const BASE_STYLES = `*,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:transparent}
-html{color:var(--foreground);font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.5}
+html{color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5}
 code,kbd,pre,samp{font-family:ui-monospace,monospace}
 img,video,canvas{max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit;margin:0}
@@ -111,21 +112,37 @@ addEventListener("error",function(e){post({type:"error",message:String(e.message
 })();`;
 
 function buildSrcdoc(html: string, theme: PluginTheme): string {
-  const c = theme.colors;
+  const c = toShadcnTheme(theme).colors;
   const vars = [
-    `--background:${c.surface0}`,
-    `--card:${c.surface1}`,
-    `--muted:${c.surface2}`,
-    `--border:${c.border}`,
+    `--background:${c.background}`,
     `--foreground:${c.foreground}`,
-    `--muted-foreground:${c.foregroundMuted}`,
-    `--subtle-foreground:${c.foregroundMuted}`,
-    `--primary:${c.accent}`,
-    `--primary-foreground:${c.accentForeground}`,
-    `--accent:${c.accent}`,
+    `--card:${c.card}`,
+    `--card-foreground:${c.cardForeground}`,
+    `--popover:${c.popover}`,
+    `--popover-foreground:${c.popoverForeground}`,
+    `--primary:${c.primary}`,
+    `--primary-foreground:${c.primaryForeground}`,
+    `--secondary:${c.secondary}`,
+    `--secondary-foreground:${c.secondaryForeground}`,
+    `--muted:${c.muted}`,
+    `--muted-foreground:${c.mutedForeground}`,
+    `--subtle-foreground:${c.mutedForeground}`,
+    `--accent:${c.accentBg}`,
+    `--accent-foreground:${c.accentBgForeground}`,
+    `--destructive:${c.destructive}`,
     `--success:${c.statusSuccess}`,
     `--warning:${c.statusWarning}`,
-    `--destructive:${c.statusDanger}`,
+    `--border:${c.border}`,
+    `--input:${c.input}`,
+    `--ring:${c.ring}`,
+    `--chart-1:${c.chart1}`,
+    `--chart-2:${c.chart2}`,
+    `--chart-3:${c.chart3}`,
+    `--chart-4:${c.chart4}`,
+    `--chart-5:${c.chart5}`,
+    `--radius:${RADIUS.lg}px`,
+    `--font-sans:${FONT_SANS ?? "ui-sans-serif,system-ui,sans-serif"}`,
+    `color-scheme:${toShadcnTheme(theme).dark ? "dark" : "light"}`,
   ].join(";");
   const doctype = "<!doctype html>";
   const metaCsp = '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">';

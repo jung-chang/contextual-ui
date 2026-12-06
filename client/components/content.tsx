@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import { Icon as PaseoIcon, Modal, copyText, useToast } from "@getpaseo/plugin/client/react-native";
 import { ImageLightbox } from "./image-lightbox";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
@@ -30,7 +31,7 @@ export function Callout({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -47,7 +48,7 @@ export function Callout({ props }: { props: Props }) {
       )}
       <View style={{ flex: 1, gap: 4 }}>
         {title ? (
-          <RNText style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
+          <RNText style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
             {title}
           </RNText>
         ) : null}
@@ -67,7 +68,7 @@ export function Draft({ props }: { props: Props }) {
   const title = optionalText(props.title);
   const action = (label: string, onPress: () => void, active = false) => (
     <Pressable accessibilityRole="button" onPress={onPress} hitSlop={8}>
-      <RNText style={{ color: active ? theme.colors.foreground : theme.colors.foregroundMuted, fontSize: 11.5, fontWeight: "500" }}>
+      <RNText style={{ color: active ? theme.colors.foreground : theme.colors.foregroundMuted, fontSize: TEXT.xs, fontWeight: "500" }}>
         {label}
       </RNText>
     </Pressable>
@@ -76,7 +77,7 @@ export function Draft({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -94,7 +95,7 @@ export function Draft({ props }: { props: Props }) {
           borderBottomColor: theme.colors.border,
         }}
       >
-        <RNText numberOfLines={1} style={{ flex: 1, color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+        <RNText numberOfLines={1} style={{ flex: 1, color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           {title ?? "Draft"}
         </RNText>
         {action("Source", () => setSource((value) => !value), source)}
@@ -107,7 +108,7 @@ export function Draft({ props }: { props: Props }) {
       </View>
       <View style={{ padding: 10 }}>
         {source ? (
-          <RNText selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 12, lineHeight: 18 }}>
+          <RNText selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs, lineHeight: 18 }}>
             {body}
           </RNText>
         ) : (
@@ -128,7 +129,7 @@ export function Metric({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -137,7 +138,7 @@ export function Metric({ props }: { props: Props }) {
         gap: 2,
       }}
     >
-      <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{label}</RNText>
+      <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{label}</RNText>
       <RNText
         selectable
         style={{
@@ -149,7 +150,7 @@ export function Metric({ props }: { props: Props }) {
         {value}
       </RNText>
       {note ? (
-        <RNText style={{ color: toneMutedColor(theme, t), fontSize: 11.5 }}>{note}</RNText>
+        <RNText style={{ color: toneMutedColor(theme, t), fontSize: TEXT.xs }}>{note}</RNText>
       ) : null}
     </View>
   );
@@ -171,14 +172,14 @@ export function Badge({ props }: { props: Props }) {
         gap: 5,
         paddingHorizontal: inTable ? 6 : 8,
         paddingVertical: 2,
-        borderRadius: 999,
+        borderRadius: RADIUS.full,
         backgroundColor: theme.colors.surface2,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: t === "neutral" ? theme.colors.border : color,
       }}
     >
-      <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: color }} />
-      <RNText style={{ color, fontSize: 11.5, fontWeight: "500" }}>{label}</RNText>
+      <View style={{ width: 6, height: 6, borderRadius: RADIUS.full, backgroundColor: color }} />
+      <RNText style={{ color, fontSize: TEXT.xs, fontWeight: "500" }}>{label}</RNText>
     </View>
   );
 }
@@ -199,7 +200,7 @@ export function KeyValue({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         overflow: "hidden",
@@ -219,7 +220,7 @@ export function KeyValue({ props }: { props: Props }) {
             borderTopColor: theme.colors.border,
           }}
         >
-          <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12.5, flexShrink: 0 }}>
+          <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, flexShrink: 0 }}>
             {k}
           </RNText>
           {isNode(v) ? (
@@ -227,7 +228,7 @@ export function KeyValue({ props }: { props: Props }) {
           ) : (
             <RNText
               selectable
-              style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1, textAlign: "right" }}
+              style={{ color: theme.colors.foreground, fontSize: TEXT.xs, flex: 1, textAlign: "right" }}
             >
               {text(v)}
             </RNText>
@@ -271,13 +272,13 @@ export function LoadedImageView({
       <View
         style={{
           height,
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           backgroundColor: theme.colors.surface2,
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Loading image…</RNText>
+        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Loading image…</RNText>
       </View>
     );
   }
@@ -285,14 +286,14 @@ export function LoadedImageView({
     return (
       <View
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface2,
           padding: 10,
         }}
       >
-        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           {state.error} ({src})
         </RNText>
       </View>
@@ -307,7 +308,7 @@ export function LoadedImageView({
       style={{
         width: "100%",
         height: frameHeight,
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         backgroundColor: theme.colors.surface2,
       }}
     />
@@ -323,7 +324,7 @@ export function LoadedImageView({
         picture(height)
       )}
       {alt ? (
-        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{alt}</RNText>
+        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{alt}</RNText>
       ) : null}
       {zoomed ? <ImageLightbox uri={state.url} title={alt ?? src} onClose={() => setZoomed(false)} /> : null}
     </View>
@@ -356,14 +357,14 @@ export function File({ props }: { props: Props }) {
         gap: 6,
         paddingHorizontal: 8,
         paddingVertical: 4,
-        borderRadius: 6,
+        borderRadius: RADIUS.md,
         backgroundColor: theme.colors.surface2,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
       }}
     >
       <PaseoIcon name="FileText" size={13} color={theme.colors.accent} />
-      <RNText selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 12 }}>
+      <RNText selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs }}>
         {label}
       </RNText>
     </Pressable>
@@ -401,7 +402,7 @@ export function Entity({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 10,
+        borderRadius: RADIUS.lg,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -411,27 +412,27 @@ export function Entity({ props }: { props: Props }) {
     >
       {imgRef.kind === "load" ? <LoadedImageView src={imgRef.src} alt={name} height={140} /> : null}
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-        <RNText selectable style={{ color: theme.colors.foreground, fontSize: 14, fontWeight: "600", flex: 1 }}>
+        <RNText selectable style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", flex: 1 }}>
           {name}
         </RNText>
-        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 11, textTransform: "uppercase" }}>
+        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, textTransform: "uppercase" }}>
           {kind}
         </RNText>
       </View>
-      {note ? <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>{note}</RNText> : null}
+      {note ? <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{note}</RNText> : null}
       {previewFacts.length > 0 ? (
         <View style={{ gap: 4 }}>
           {previewFacts.map((fact, idx) => (
             <View key={idx} style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-              <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{fact.label}</RNText>
-              <RNText selectable style={{ color: theme.colors.foreground, fontSize: 12, fontWeight: "500" }}>
+              <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{fact.label}</RNText>
+              <RNText selectable style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                 {fact.value}
               </RNText>
             </View>
           ))}
           {rawPairs.length > 4 ? (
             <Pressable onPress={() => setOpen(true)}>
-              <RNText style={{ color: theme.colors.accent, fontSize: 12 }}>
+              <RNText style={{ color: theme.colors.accent, fontSize: TEXT.xs }}>
                 View all {rawPairs.length} facts
               </RNText>
             </Pressable>
@@ -440,7 +441,7 @@ export function Entity({ props }: { props: Props }) {
       ) : null}
       {url && /^https?:\/\//i.test(url) ? (
         <ExternalLink href={url}>
-          <RNText style={{ color: theme.colors.accent, fontSize: 12 }}>{url}</RNText>
+          <RNText style={{ color: theme.colors.accent, fontSize: TEXT.xs }}>{url}</RNText>
         </ExternalLink>
       ) : null}
       {open ? (
@@ -449,8 +450,8 @@ export function Entity({ props }: { props: Props }) {
             <View style={{ gap: 8 }}>
               {rawPairs.map(([label, val], idx) => (
                 <View key={idx} style={{ flexDirection: "row", justifyContent: "space-between", gap: 12 }}>
-                  <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 13 }}>{label}</RNText>
-                  <RNText selectable style={{ color: theme.colors.foreground, fontSize: 13 }}>
+                  <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.sm }}>{label}</RNText>
+                  <RNText selectable style={{ color: theme.colors.foreground, fontSize: TEXT.sm }}>
                     {text(val)}
                   </RNText>
                 </View>
@@ -474,7 +475,7 @@ export function Sources({ props }: { props: Props }) {
           <View
             key={`${item.href}:${idx}`}
             style={{
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -484,13 +485,13 @@ export function Sources({ props }: { props: Props }) {
             }}
           >
             <ExternalLink href={item.href}>
-              <RNText style={{ color: theme.colors.accent, fontSize: 13, fontWeight: "500" }}>
+              <RNText style={{ color: theme.colors.accent, fontSize: TEXT.sm, fontWeight: "500" }}>
                 [{item.number}] {item.title}
               </RNText>
             </ExternalLink>
-            <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>{item.domain}</RNText>
+            <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{item.domain}</RNText>
             {item.note ? (
-              <RNText style={{ color: theme.colors.foreground, fontSize: 12 }}>{item.note}</RNText>
+              <RNText style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{item.note}</RNText>
             ) : null}
           </View>
         ) : (
@@ -512,7 +513,7 @@ export function List({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         overflow: "hidden",
@@ -542,11 +543,11 @@ export function List({ props }: { props: Props }) {
                 <PaseoIcon name={iconName} size={15} color={toneColor(theme, t)} />
               ) : null}
               <View style={{ flex: 1, gap: 2 }}>
-                <RNText style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "500" }}>
+                <RNText style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
                   {shown.title}
                 </RNText>
                 {shown.detail ? (
-                  <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+                  <RNText style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                     <InlineMarkdown text={shown.detail} theme={theme} />
                   </RNText>
                 ) : null}
@@ -556,7 +557,7 @@ export function List({ props }: { props: Props }) {
               isNode(item.value) ? (
                 <RenderNode node={item.value} />
               ) : (
-                <RNText style={{ color: toneColor(theme, t), fontSize: 12.5, fontWeight: "500" }}>
+                <RNText style={{ color: toneColor(theme, t), fontSize: TEXT.xs, fontWeight: "500" }}>
                   {text(item.value)}
                 </RNText>
               )

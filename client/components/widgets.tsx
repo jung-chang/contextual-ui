@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import React, { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -79,14 +80,14 @@ export function Timer({ props }: { props: Props }) {
         alignItems: "center",
         justifyContent: "space-between",
         padding: 12,
-        borderRadius: 10,
+        borderRadius: RADIUS.lg,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
       }}
     >
       <View style={{ gap: 2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{label}</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{label}</Text>
         <Text style={{ color: theme.colors.foreground, fontSize: 22, fontWeight: "700", fontFamily: "monospace" }}>
           {formatClock(shownSeconds)}
         </Text>
@@ -101,11 +102,11 @@ export function Timer({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 12,
             paddingVertical: 6,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.accent,
           }}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xs, fontWeight: "500" }}>
             {running ? "Pause" : "Start"}
           </Text>
         </Pressable>
@@ -114,11 +115,11 @@ export function Timer({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 10,
             paddingVertical: 6,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface1,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>Reset</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>Reset</Text>
         </Pressable>
       </View>
     </View>
@@ -145,7 +146,7 @@ export function Quiz({ props }: { props: Props }) {
           <View
             key={qIdx}
             style={{
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -153,7 +154,7 @@ export function Quiz({ props }: { props: Props }) {
               gap: 8,
             }}
           >
-            <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
+            <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
               {qIdx + 1}. {q.q}
             </Text>
             <View style={{ gap: 6 }}>
@@ -181,25 +182,25 @@ export function Quiz({ props }: { props: Props }) {
                     style={{
                       paddingHorizontal: 10,
                       paddingVertical: 7,
-                      borderRadius: 6,
+                      borderRadius: RADIUS.md,
                       borderWidth: isPicked || (picked !== null && isCorrect) ? 1.5 : StyleSheet.hairlineWidth,
                       borderColor,
                       backgroundColor: theme.colors.surface1,
                     }}
                   >
-                    <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>{opt}</Text>
+                    <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{opt}</Text>
                   </Pressable>
                 );
               })}
             </View>
             {picked !== null && q.why ? (
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{q.why}</Text>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{q.why}</Text>
             ) : null}
           </View>
         );
       })}
       {answered > 0 ? (
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           Score: {score} / {questions.length}
         </Text>
       ) : null}
@@ -221,7 +222,7 @@ export function Flashcards({ props }: { props: Props }) {
         onPress={() => setFlipped((f) => !f)}
         style={{
           minHeight: 110,
-          borderRadius: 10,
+          borderRadius: RADIUS.lg,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface2,
@@ -231,10 +232,10 @@ export function Flashcards({ props }: { props: Props }) {
           gap: 6,
         }}
       >
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           {flipped ? "Back" : "Front"} · Card {index + 1} of {cards.length} (tap to flip)
         </Text>
-        <Text style={{ color: theme.colors.foreground, fontSize: 14, fontWeight: "600", textAlign: "center" }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", textAlign: "center" }}>
           {flipped ? card.back : card.front}
         </Text>
       </Pressable>
@@ -244,18 +245,18 @@ export function Flashcards({ props }: { props: Props }) {
             setFlipped(false);
             setIndex((i) => (i > 0 ? i - 1 : cards.length - 1));
           }}
-          style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 6, backgroundColor: theme.colors.surface2 }}
+          style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>Previous</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>Previous</Text>
         </Pressable>
         <Pressable
           onPress={() => {
             setFlipped(false);
             setIndex((i) => (i + 1) % cards.length);
           }}
-          style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 6, backgroundColor: theme.colors.surface2 }}
+          style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>Next</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>Next</Text>
         </Pressable>
       </View>
     </View>
@@ -272,7 +273,7 @@ export function Walkthrough({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 10,
+        borderRadius: RADIUS.lg,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -281,10 +282,10 @@ export function Walkthrough({ props }: { props: Props }) {
       }}
     >
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <Text style={{ color: theme.colors.foreground, fontSize: 13.5, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
           {current.title || `Step ${stepIdx + 1}`}
         </Text>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           {stepIdx + 1} / {steps.length}
         </Text>
       </View>
@@ -292,14 +293,14 @@ export function Walkthrough({ props }: { props: Props }) {
       {current.code ? (
         <View
           style={{
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface1,
             padding: 10,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
           }}
         >
-          <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 12 }}>
+          <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs }}>
             {current.code}
           </Text>
         </View>
@@ -311,12 +312,12 @@ export function Walkthrough({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 10,
             paddingVertical: 5,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface1,
             opacity: stepIdx === 0 ? 0.4 : 1,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>Back</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>Back</Text>
         </Pressable>
         <Pressable
           disabled={stepIdx >= steps.length - 1}
@@ -324,12 +325,12 @@ export function Walkthrough({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 10,
             paddingVertical: 5,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.accent,
             opacity: stepIdx >= steps.length - 1 ? 0.4 : 1,
           }}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 12, fontWeight: "600" }}>Next</Text>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xs, fontWeight: "500" }}>Next</Text>
         </Pressable>
       </View>
     </View>
@@ -372,7 +373,7 @@ export function Plan({ props }: { props: Props }) {
               alignItems: "flex-start",
               gap: 10,
               padding: 10,
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -383,24 +384,24 @@ export function Plan({ props }: { props: Props }) {
             </Pressable>
             <View style={{ flex: 1, gap: 4 }}>
               <Pressable onPress={toggle} style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600", flex: 1 }}>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", flex: 1 }}>
                   {hasOwnNumber(shown.title) ? shown.title : `${idx + 1}. ${shown.title}`}
                 </Text>
                 {step.estimate ? (
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                     {step.estimate}
                   </Text>
                 ) : null}
               </Pressable>
               {shown.detail ? (
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}><InlineMarkdown text={shown.detail} theme={theme} /></Text>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}><InlineMarkdown text={shown.detail} theme={theme} /></Text>
               ) : null}
               {step.files.length > 0 ? (
                 <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
                   {step.files.map((f, fIdx) => (
                     <Text
                       key={fIdx}
-                      style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: 11 }}
+                      style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: TEXT.xs }}
                     >
                       {f.line === null ? f.path : `${f.path}:${f.line}`}
                     </Text>
@@ -413,11 +414,11 @@ export function Plan({ props }: { props: Props }) {
         );
       })}
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           {total.total ? `Estimated total: ${formatQuantity(total.total)}` : `${checked.filter(Boolean).length} steps selected`}
         </Text>
         {answer ? (
-          <Text style={{ color: theme.colors.statusSuccess, fontSize: 12 }}>Approved</Text>
+          <Text style={{ color: theme.colors.statusSuccess, fontSize: TEXT.xs }}>Approved</Text>
         ) : (
           <Pressable
             onPress={() => {
@@ -427,11 +428,11 @@ export function Plan({ props }: { props: Props }) {
             style={{
               paddingHorizontal: 12,
               paddingVertical: 7,
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               backgroundColor: theme.colors.accent,
             }}
           >
-            <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>
+            <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xs, fontWeight: "500" }}>
               {submitLabel}
             </Text>
           </Pressable>
@@ -460,7 +461,7 @@ export function Decision({ props }: { props: Props }) {
   return (
     <View style={{ gap: 10 }}>
       <View style={{ gap: 6 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontWeight: "500" }}>
           Criteria weights
         </Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -475,13 +476,13 @@ export function Decision({ props }: { props: Props }) {
                   gap: 6,
                   paddingHorizontal: 8,
                   paddingVertical: 5,
-                  borderRadius: 6,
+                  borderRadius: RADIUS.md,
                   backgroundColor: theme.colors.surface2,
                   borderWidth: StyleSheet.hairlineWidth,
                   borderColor: theme.colors.border,
                 }}
               >
-                <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{c.name}</Text>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{c.name}</Text>
                 <Pressable
                   onPress={() =>
                     setWeights((prev) =>
@@ -489,9 +490,9 @@ export function Decision({ props }: { props: Props }) {
                     )
                   }
                 >
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 13, paddingHorizontal: 4 }}>−</Text>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.sm, paddingHorizontal: 4 }}>−</Text>
                 </Pressable>
-                <Text style={{ color: theme.colors.accent, fontSize: 12, fontWeight: "600", fontFamily: "monospace" }}>
+                <Text style={{ color: theme.colors.accent, fontSize: TEXT.xs, fontWeight: "500", fontFamily: "monospace" }}>
                   {round(w, 2)}
                 </Text>
                 <Pressable
@@ -501,7 +502,7 @@ export function Decision({ props }: { props: Props }) {
                     )
                   }
                 >
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 13, paddingHorizontal: 4 }}>+</Text>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.sm, paddingHorizontal: 4 }}>+</Text>
                 </Pressable>
               </View>
             );
@@ -517,7 +518,7 @@ export function Decision({ props }: { props: Props }) {
             <View
               key={entry.index}
               style={{
-                borderRadius: 8,
+                borderRadius: RADIUS.md,
                 borderWidth: StyleSheet.hairlineWidth,
                 borderColor: theme.colors.border,
                 backgroundColor: theme.colors.surface2,
@@ -526,20 +527,20 @@ export function Decision({ props }: { props: Props }) {
               }}
             >
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-                <Text style={{ color: theme.colors.foreground, fontSize: 13.5, fontWeight: "600" }}>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
                   {opt.name}
                 </Text>
-                <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: isLeader ? "700" : "500" }}>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: isLeader ? "700" : "500" }}>
                   {round(entry.total, 2)} / {model.scale}
                 </Text>
               </View>
               {opt.pros.length > 0 ? (
-                <Text style={{ color: theme.colors.statusSuccess, fontSize: 12 }}>
+                <Text style={{ color: theme.colors.statusSuccess, fontSize: TEXT.xs }}>
                   + {opt.pros.join(" · ")}
                 </Text>
               ) : null}
               {opt.cons.length > 0 ? (
-                <Text style={{ color: theme.colors.statusWarning, fontSize: 12 }}>
+                <Text style={{ color: theme.colors.statusWarning, fontSize: TEXT.xs }}>
                   − {opt.cons.join(" · ")}
                 </Text>
               ) : null}
@@ -552,15 +553,15 @@ export function Decision({ props }: { props: Props }) {
                   alignSelf: "flex-start",
                   paddingHorizontal: 10,
                   paddingVertical: 5,
-                  borderRadius: 6,
+                  borderRadius: RADIUS.md,
                   backgroundColor: isLeader ? theme.colors.accent : theme.colors.surface1,
                 }}
               >
                 <Text
                   style={{
                     color: isLeader ? theme.colors.accentForeground : theme.colors.foreground,
-                    fontSize: 12,
-                    fontWeight: "600",
+                    fontSize: TEXT.xs,
+                    fontWeight: "500",
                   }}
                 >
                   Go with {opt.name}
@@ -586,20 +587,20 @@ export function Estimate({ props }: { props: Props }) {
   return (
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: "row", gap: 8 }}>
-        <View style={{ flex: 1, padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>P50 (Expected)</Text>
+        <View style={{ flex: 1, padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>P50 (Expected)</Text>
           <Text style={{ color: theme.colors.foreground, fontSize: 16, fontWeight: "700" }}>
             {formatWithUnit(totals.p50, unit)}
           </Text>
         </View>
-        <View style={{ flex: 1, padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>P80</Text>
+        <View style={{ flex: 1, padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>P80</Text>
           <Text style={{ color: theme.colors.accent, fontSize: 16, fontWeight: "700" }}>
             {formatWithUnit(totals.p80, unit)}
           </Text>
         </View>
-        <View style={{ flex: 1, padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>P90 (Safe)</Text>
+        <View style={{ flex: 1, padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>P90 (Safe)</Text>
           <Text style={{ color: theme.colors.statusWarning, fontSize: 16, fontWeight: "700" }}>
             {formatWithUnit(totals.p90, unit)}
           </Text>
@@ -607,7 +608,7 @@ export function Estimate({ props }: { props: Props }) {
       </View>
       <View
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           overflow: "hidden",
@@ -625,10 +626,10 @@ export function Estimate({ props }: { props: Props }) {
               borderTopColor: theme.colors.border,
             }}
           >
-            <Text style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1 }}>
+            <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, flex: 1 }}>
               {est.task.title}
             </Text>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12, fontFamily: "monospace" }}>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}>
               {est.error
                 ? est.error
                 : `${est.task.low} / ${round(est.likely, 1)} / ${est.task.high} ${unit}`}
@@ -654,7 +655,7 @@ export function Board({ props }: { props: Props }) {
             key={col.status}
             style={{
               width: 230,
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -663,10 +664,10 @@ export function Board({ props }: { props: Props }) {
             }}
           >
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                 {col.label}
               </Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                 {col.cards.length}
               </Text>
             </View>
@@ -674,7 +675,7 @@ export function Board({ props }: { props: Props }) {
               <View
                 key={card.id}
                 style={{
-                  borderRadius: 6,
+                  borderRadius: RADIUS.md,
                   borderWidth: StyleSheet.hairlineWidth,
                   borderColor: theme.colors.border,
                   backgroundColor: theme.colors.surface1,
@@ -684,27 +685,27 @@ export function Board({ props }: { props: Props }) {
               >
                 <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 6 }}>
                   {card.key ? (
-                    <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontFamily: "monospace" }}>
+                    <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}>
                       {card.key}
                     </Text>
                   ) : null}
                   {card.priority ? (
-                    <Text style={{ color: theme.colors.accent, fontSize: 10.5 }}>{card.priority}</Text>
+                    <Text style={{ color: theme.colors.accent, fontSize: TEXT.xxs }}>{card.priority}</Text>
                   ) : null}
                 </View>
                 {card.url ? (
                   <ExternalLink href={card.url}>
-                    <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "500" }}>
+                    <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                       {card.title}
                     </Text>
                   </ExternalLink>
                 ) : (
-                  <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "500" }}>
+                  <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                     {card.title}
                   </Text>
                 )}
                 {card.owners.length > 0 ? (
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                     {card.owners.join(", ")}
                   </Text>
                 ) : null}
@@ -730,7 +731,7 @@ export function Roadmap({ props }: { props: Props }) {
         <View
           key={lIdx}
           style={{
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface2,
@@ -739,7 +740,7 @@ export function Roadmap({ props }: { props: Props }) {
           }}
         >
           {lane.name ? (
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontWeight: "600" }}>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontWeight: "500" }}>
               {lane.name}
             </Text>
           ) : null}
@@ -756,20 +757,20 @@ export function Roadmap({ props }: { props: Props }) {
             return (
               <View key={item.index} style={{ gap: 4 }}>
                 <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                  <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "500" }}>
+                  <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                     {item.title}
                   </Text>
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                     {formatRange(item.start, item.end, today)} · {ROADMAP_STATUS_LABEL[item.status]}
                   </Text>
                 </View>
-                <View style={{ height: 8, borderRadius: 4, backgroundColor: theme.colors.surface1 }}>
+                <View style={{ height: 8, borderRadius: RADIUS.full, backgroundColor: theme.colors.surface1 }}>
                   <View
                     style={{
                       marginLeft: `${leftPct}%`,
                       width: `${widthPct}%`,
                       height: "100%",
-                      borderRadius: 4,
+                      borderRadius: RADIUS.sm,
                       backgroundColor: barColor,
                     }}
                   />
@@ -793,7 +794,7 @@ export function Status({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         overflow: "hidden",
@@ -820,16 +821,16 @@ export function Status({ props }: { props: Props }) {
             }}
           >
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
                 {item.name}
               </Text>
-              <Text style={{ color, fontSize: 11.5, fontWeight: "600" }}>
+              <Text style={{ color, fontSize: TEXT.xs, fontWeight: "500" }}>
                 {item.status ? HEALTH_LABEL[item.status] : item.given ?? "Unknown"}
                 {item.progress !== null ? ` (${Math.round(item.progress)}%)` : ""}
               </Text>
             </View>
             {item.note || item.owner || item.due !== null ? (
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                 {[
                   item.owner,
                   item.due !== null ? `Due ${formatDay(item.due, today)}` : null,

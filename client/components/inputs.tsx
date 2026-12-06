@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import { Icon, TextInput } from "@getpaseo/plugin/client/react-native";
 import { InlineMarkdown } from "../markdown";
 import React, { useState } from "react";
@@ -48,12 +49,12 @@ function FieldLabel({ label, value }: { label: string | null; value?: string }) 
   return (
     <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
       {label ? (
-        <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "500" }}>{label}</Text>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>{label}</Text>
       ) : (
         <View />
       )}
       {value !== undefined ? (
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12, fontFamily: "monospace" }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}>
           {value}
         </Text>
       ) : null}
@@ -90,7 +91,7 @@ export function Slider({ props }: { props: Props }) {
           style={{
             width: 26,
             height: 26,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
@@ -98,13 +99,13 @@ export function Slider({ props }: { props: Props }) {
             justifyContent: "center",
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 14 }}>−</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm }}>−</Text>
         </Pressable>
         <Pressable
           style={{
             flex: 1,
             height: 10,
-            borderRadius: 5,
+            borderRadius: RADIUS.full,
             backgroundColor: theme.colors.surface2,
             overflow: "hidden",
           }}
@@ -122,7 +123,7 @@ export function Slider({ props }: { props: Props }) {
               width: `${pct}%`,
               height: "100%",
               backgroundColor: theme.colors.accent,
-              borderRadius: 5,
+              borderRadius: RADIUS.sm,
             }}
           />
         </Pressable>
@@ -132,7 +133,7 @@ export function Slider({ props }: { props: Props }) {
           style={{
             width: 26,
             height: 26,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
@@ -140,13 +141,13 @@ export function Slider({ props }: { props: Props }) {
             justifyContent: "center",
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 14 }}>+</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm }}>+</Text>
         </Pressable>
       </View>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         {ticks.map((val, idx) => (
           <Pressable key={idx} onPress={() => setValue(binding.name, val)}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 10.5 }}>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xxs }}>
               {formatNumber(val)}
             </Text>
           </Pressable>
@@ -167,7 +168,7 @@ export function Stepper({ props }: { props: Props }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
       {label ? (
-        <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "500", flex: 1 }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", flex: 1 }}>
           {label}
         </Text>
       ) : null}
@@ -178,7 +179,7 @@ export function Stepper({ props }: { props: Props }) {
           style={{
             width: 28,
             height: 28,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
@@ -186,15 +187,15 @@ export function Stepper({ props }: { props: Props }) {
             justifyContent: "center",
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 15 }}>−</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm }}>−</Text>
         </Pressable>
         <Text
           style={{
             minWidth: 36,
             textAlign: "center",
             color: theme.colors.foreground,
-            fontSize: 13.5,
-            fontWeight: "600",
+            fontSize: TEXT.sm,
+            fontWeight: "500",
             fontFamily: "monospace",
           }}
         >
@@ -206,7 +207,7 @@ export function Stepper({ props }: { props: Props }) {
           style={{
             width: 28,
             height: 28,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
@@ -214,7 +215,7 @@ export function Stepper({ props }: { props: Props }) {
             justifyContent: "center",
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 15 }}>+</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm }}>+</Text>
         </Pressable>
       </View>
     </View>
@@ -240,12 +241,12 @@ export function Toggle({ props }: { props: Props }) {
         paddingVertical: 4,
       }}
     >
-      <Text style={{ color: theme.colors.foreground, fontSize: 13, flex: 1 }}>{label}</Text>
+      <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, flex: 1 }}>{label}</Text>
       <View
         style={{
           width: 40,
           height: 22,
-          borderRadius: 11,
+          borderRadius: RADIUS.full,
           backgroundColor: checked ? theme.colors.accent : theme.colors.surface2,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: checked ? theme.colors.accent : theme.colors.border,
@@ -258,7 +259,7 @@ export function Toggle({ props }: { props: Props }) {
           style={{
             width: 16,
             height: 16,
-            borderRadius: 8,
+            borderRadius: RADIUS.full,
             backgroundColor: checked ? theme.colors.accentForeground : theme.colors.foregroundMuted,
           }}
         />
@@ -284,7 +285,7 @@ export function Choice({ props }: { props: Props }) {
           gap: 6,
           backgroundColor: theme.colors.surface2,
           padding: 4,
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
         }}
       >
         {options.map((opt, idx) => {
@@ -299,7 +300,7 @@ export function Choice({ props }: { props: Props }) {
                 minWidth: 72,
                 paddingHorizontal: 10,
                 paddingVertical: 6,
-                borderRadius: 6,
+                borderRadius: RADIUS.md,
                 backgroundColor: active ? theme.colors.accent : "transparent",
                 alignItems: "center",
               }}
@@ -307,7 +308,7 @@ export function Choice({ props }: { props: Props }) {
               <Text
                 style={{
                   color: active ? theme.colors.accentForeground : theme.colors.foreground,
-                  fontSize: 12.5,
+                  fontSize: TEXT.xs,
                   fontWeight: active ? "600" : "400",
                 }}
               >
@@ -344,7 +345,7 @@ export function Radio({ props }: { props: Props }) {
                 alignItems: "flex-start",
                 gap: 10,
                 padding: 10,
-                borderRadius: 8,
+                borderRadius: RADIUS.md,
                 borderWidth: StyleSheet.hairlineWidth,
                 borderColor: theme.colors.border,
                 backgroundColor: theme.colors.surface2,
@@ -354,7 +355,7 @@ export function Radio({ props }: { props: Props }) {
                 style={{
                   width: 16,
                   height: 16,
-                  borderRadius: 8,
+                  borderRadius: RADIUS.full,
                   borderWidth: 1.5,
                   borderColor: active ? theme.colors.accent : theme.colors.foregroundMuted,
                   alignItems: "center",
@@ -367,18 +368,18 @@ export function Radio({ props }: { props: Props }) {
                     style={{
                       width: 8,
                       height: 8,
-                      borderRadius: 4,
+                      borderRadius: RADIUS.full,
                       backgroundColor: theme.colors.accent,
                     }}
                   />
                 ) : null}
               </View>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "500" }}>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
                   {itemText(opt.value)}
                 </Text>
                 {opt.detail ? (
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                     <InlineMarkdown text={opt.detail} theme={theme} />
                   </Text>
                 ) : null}
@@ -420,14 +421,14 @@ export function Checklist({ props }: { props: Props }) {
                 gap: 10,
                 paddingHorizontal: 10,
                 paddingVertical: 8,
-                borderRadius: 8,
+                borderRadius: RADIUS.md,
                 borderWidth: StyleSheet.hairlineWidth,
                 borderColor: theme.colors.border,
                 backgroundColor: theme.colors.surface2,
               }}
             >
               <CheckBox checked={checked} />
-              <Text style={{ color: theme.colors.foreground, fontSize: 13 }}>{itemText(opt)}</Text>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm }}>{itemText(opt)}</Text>
             </Pressable>
           );
         })}
@@ -466,11 +467,11 @@ export function ListEditor({ props }: { props: Props }) {
               justifyContent: "space-between",
               paddingHorizontal: 10,
               paddingVertical: 6,
-              borderRadius: 6,
+              borderRadius: RADIUS.md,
               backgroundColor: theme.colors.surface2,
             }}
           >
-            <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>{itemText(item)}</Text>
+            <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{itemText(item)}</Text>
             <Pressable
               onPress={() => setValue(binding.name, items.filter((_, i) => i !== idx))}
             >
@@ -488,14 +489,14 @@ export function ListEditor({ props }: { props: Props }) {
           onSubmitEditing={add}
           style={{
             flex: 1,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface2,
             color: theme.colors.foreground,
             paddingHorizontal: 10,
             paddingVertical: 6,
-            fontSize: 13,
+            fontSize: TEXT.sm,
           }}
         />
         <Pressable
@@ -503,12 +504,12 @@ export function ListEditor({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 12,
             paddingVertical: 6,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.accent,
             justifyContent: "center",
           }}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xs, fontWeight: "500" }}>
             Add
           </Text>
         </Pressable>
@@ -533,14 +534,14 @@ export function Input({ props }: { props: Props }) {
         placeholder={placeholder}
         placeholderTextColor={theme.colors.foregroundMuted}
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface2,
           color: theme.colors.foreground,
           paddingHorizontal: 10,
           paddingVertical: 8,
-          fontSize: 13,
+          fontSize: TEXT.sm,
         }}
       />
     </View>
@@ -566,14 +567,14 @@ export function TextArea({ props }: { props: Props }) {
         placeholderTextColor={theme.colors.foregroundMuted}
         style={{
           minHeight: 72,
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface2,
           color: theme.colors.foreground,
           paddingHorizontal: 10,
           paddingVertical: 8,
-          fontSize: 13,
+          fontSize: TEXT.sm,
           textAlignVertical: "top",
         }}
       />
@@ -641,7 +642,7 @@ export function OptionCards({ props }: { props: Props }) {
               style={{
                 flex: compact ? undefined : 1,
                 minWidth: 150,
-                borderRadius: 10,
+                borderRadius: RADIUS.lg,
                 borderWidth: selected ? 1.5 : StyleSheet.hairlineWidth,
                 borderColor: selected ? theme.colors.foregroundMuted : theme.colors.border,
                 backgroundColor: theme.colors.surface2,
@@ -664,12 +665,12 @@ export function OptionCards({ props }: { props: Props }) {
               {opt.image ? <LoadedImageView src={opt.image} alt={opt.title} height={100} zoomable={false} /> : null}
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                 {iconName ? <Icon name={iconName} size={15} color={theme.colors.accent} /> : null}
-                <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600", flex: 1 }}>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", flex: 1 }}>
                   {opt.title}
                 </Text>
               </View>
               {opt.detail ? (
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}><InlineMarkdown text={opt.detail} theme={theme} /></Text>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}><InlineMarkdown text={opt.detail} theme={theme} /></Text>
               ) : null}
             </Pressable>
             {feedback.controls(idx, `option "${opt.title}"`, {})}
@@ -706,7 +707,7 @@ export function Swatches({ props }: { props: Props }) {
                 gap: 6,
                 paddingHorizontal: 8,
                 paddingVertical: 5,
-                borderRadius: 8,
+                borderRadius: RADIUS.md,
                 borderWidth: active ? 1.5 : StyleSheet.hairlineWidth,
                 borderColor: active ? theme.colors.foregroundMuted : theme.colors.border,
                 backgroundColor: theme.colors.surface2,
@@ -716,13 +717,13 @@ export function Swatches({ props }: { props: Props }) {
                 style={{
                   width: 14,
                   height: 14,
-                  borderRadius: 7,
+                  borderRadius: RADIUS.full,
                   backgroundColor: swatch.value,
                   borderWidth: StyleSheet.hairlineWidth,
                   borderColor: theme.colors.border,
                 }}
               />
-              <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>
                 {swatch.name ?? swatch.value}
               </Text>
             </Pressable>
@@ -748,7 +749,7 @@ export function EditableTable({ props }: { props: Props }) {
       <ScrollView horizontal>
         <View
           style={{
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             overflow: "hidden",
@@ -765,7 +766,7 @@ export function EditableTable({ props }: { props: Props }) {
           >
             {columns.map((col) => (
               <View key={col.key} style={{ width: 130, paddingHorizontal: 8, paddingVertical: 6 }}>
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12, fontWeight: "600" }}>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontWeight: "500" }}>
                   {col.label}
                 </Text>
               </View>
@@ -811,10 +812,10 @@ export function EditableTable({ props }: { props: Props }) {
                       }}
                       style={{
                         color: theme.colors.foreground,
-                        fontSize: 12.5,
+                        fontSize: TEXT.xs,
                         paddingHorizontal: 6,
                         paddingVertical: 4,
-                        borderRadius: 4,
+                        borderRadius: RADIUS.sm,
                         backgroundColor: theme.colors.surface2,
                       }}
                     />
@@ -837,11 +838,11 @@ export function EditableTable({ props }: { props: Props }) {
           alignSelf: "flex-start",
           paddingHorizontal: 10,
           paddingVertical: 5,
-          borderRadius: 6,
+          borderRadius: RADIUS.md,
           backgroundColor: theme.colors.surface2,
         }}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>+ Add row</Text>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>+ Add row</Text>
       </Pressable>
     </View>
   );
@@ -885,14 +886,14 @@ export function Button({ props }: { props: Props }) {
         gap: 6,
         paddingHorizontal: 12,
         paddingVertical: 7,
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         backgroundColor: bg,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: variant === "secondary" ? theme.colors.border : bg,
       }}
     >
       {isQueued ? <Icon name="Check" size={14} color={fg} /> : iconName ? <Icon name={iconName} size={14} color={fg} /> : null}
-      <Text style={{ color: fg, fontSize: 12.5, fontWeight: "600" }}>{label}</Text>
+      <Text style={{ color: fg, fontSize: TEXT.xs, fontWeight: "500" }}>{label}</Text>
     </Pressable>
   );
 }
@@ -921,11 +922,11 @@ export function Form({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 10,
             paddingVertical: 6,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
           }}
         >
-          <Text style={{ color: theme.colors.statusSuccess, fontSize: 12 }}>Submitted</Text>
+          <Text style={{ color: theme.colors.statusSuccess, fontSize: TEXT.xs }}>Submitted</Text>
         </View>
       ) : (
         <Pressable
@@ -940,11 +941,11 @@ export function Form({ props }: { props: Props }) {
             alignSelf: "flex-start",
             paddingHorizontal: 14,
             paddingVertical: 8,
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.accent,
           }}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 13, fontWeight: "600" }}>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.sm, fontWeight: "500" }}>
             {submitLabel}
           </Text>
         </Pressable>
@@ -967,13 +968,13 @@ export function FollowUps({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 10,
             paddingVertical: 6,
-            borderRadius: 999,
+            borderRadius: RADIUS.full,
             backgroundColor: theme.colors.surface2,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{prompt}</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{prompt}</Text>
         </Pressable>
       ))}
     </View>
@@ -988,7 +989,7 @@ export function CheckBox({ checked }: { checked: boolean }) {
       style={{
         width: 16,
         height: 16,
-        borderRadius: 4,
+        borderRadius: RADIUS.sm,
         borderWidth: 1.5,
         borderColor: checked ? theme.colors.accent : theme.colors.foregroundMuted,
         backgroundColor: checked ? theme.colors.accent : "transparent",

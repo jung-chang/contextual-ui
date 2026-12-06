@@ -1,3 +1,4 @@
+import type { ShadcnTheme } from "./theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { createContext, useCallback, useContext, useState } from "react";
 import type { Action, Value } from "../shared/core/types";
@@ -31,7 +32,7 @@ export interface UiRuntime {
   superseded: boolean;
   agentId: string | null;
   blockKey: string | null;
-  theme: PluginTheme;
+  theme: ShadcnTheme;
   compact: boolean;
   platform: "ios" | "android" | "web";
 }

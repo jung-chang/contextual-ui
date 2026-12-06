@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import React, { useContext, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -15,7 +16,7 @@ export function Card({ props }: { props: Props }) {
     <CardDepthContext.Provider value={depth + 1}>
       <View
         style={{
-          borderRadius: 12,
+          borderRadius: RADIUS.lg,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: depth === 0 ? theme.colors.surface1 : theme.colors.surface2,
@@ -29,7 +30,7 @@ export function Card({ props }: { props: Props }) {
             style={{
               color: theme.colors.foreground,
               fontSize: depth === 0 ? 15 : 13.5,
-              fontWeight: "600",
+              fontWeight: "500",
             }}
           >
             {title}
@@ -134,14 +135,14 @@ export function Tabs({ props }: { props: Props }) {
                 style={{
                   paddingHorizontal: 10,
                   paddingVertical: 5,
-                  borderRadius: 6,
+                  borderRadius: RADIUS.md,
                   backgroundColor: active ? theme.colors.surface2 : "transparent",
                 }}
               >
                 <Text
                   style={{
                     color: active ? theme.colors.foreground : theme.colors.foregroundMuted,
-                    fontSize: 12.5,
+                    fontSize: TEXT.xs,
                     fontWeight: active ? "600" : "400",
                   }}
                 >
@@ -167,7 +168,7 @@ export function Details({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -186,7 +187,7 @@ export function Details({ props }: { props: Props }) {
           gap: 8,
         }}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "500", flex: 1 }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", flex: 1 }}>
           {title}
         </Text>
         <Icon

@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "./theme";
 // A composer pill per chat whose reply queue has items: open it to review the
 // queued parts, then send them or clear them.
 import type { PluginClientContext } from "@getpaseo/plugin/client";
@@ -81,7 +82,7 @@ function QueuePopover({
     <View style={{ gap: 8, padding: 12, maxWidth: 420 }}>
       {queue.map((item) => (
         <View key={item.id} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
-          <Text style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1 }}>{item.text}</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, flex: 1 }}>{item.text}</Text>
           <Pressable accessibilityRole="button" accessibilityLabel="Remove" onPress={() => setQueued(agentId, item.id, null)}>
             <Icon name="Trash2" size={13} color={theme.colors.foregroundMuted} />
           </Pressable>
@@ -96,9 +97,9 @@ function QueuePopover({
             void send(text).then(() => clearQueue(agentId));
             close();
           }}
-          style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, backgroundColor: theme.colors.accent }}
+          style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: RADIUS.md, backgroundColor: theme.colors.accent }}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>Send now</Text>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xs, fontWeight: "500" }}>Send now</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -109,13 +110,13 @@ function QueuePopover({
           style={{
             paddingHorizontal: 12,
             paddingVertical: 6,
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>Clear</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>Clear</Text>
         </Pressable>
       </View>
     </View>

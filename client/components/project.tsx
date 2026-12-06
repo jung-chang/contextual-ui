@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import React, { useEffect, useMemo, useState } from "react";
@@ -65,8 +66,8 @@ export function Changes({ props }: { props: Props }) {
   if (!parsedPaths.ok) return <ErrorLine message={parsedPaths.error} />;
   if (state === null) {
     return (
-      <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading changes…</Text>
+      <View style={{ padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Reading changes…</Text>
       </View>
     );
   }
@@ -80,7 +81,7 @@ export function Changes({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -97,10 +98,10 @@ export function Changes({ props }: { props: Props }) {
           borderBottomColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
           {scopeLabel(state.scope)}
         </Text>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12, fontFamily: "monospace" }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}>
           {totals.files} files ·{" "}
           <Text style={{ color: theme.colors.statusSuccess }}>+{totals.additions}</Text>{" "}
           <Text style={{ color: theme.colors.statusDanger }}>−{totals.deletions}</Text>
@@ -126,10 +127,10 @@ export function Changes({ props }: { props: Props }) {
                 paddingVertical: 7,
               }}
             >
-              <Text style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 12, flex: 1 }}>
+              <Text style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs, flex: 1 }}>
                 {file.path}
               </Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: 12 }}>
+              <Text style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: TEXT.xs }}>
                 <Text style={{ color: theme.colors.statusSuccess }}>+{file.additions}</Text>{" "}
                 <Text style={{ color: theme.colors.statusDanger }}>−{file.deletions}</Text>
               </Text>
@@ -152,7 +153,7 @@ export function Changes({ props }: { props: Props }) {
             borderTopColor: theme.colors.border,
           }}
         >
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
             Show {hiddenFiles} more file{hiddenFiles === 1 ? "" : "s"}
           </Text>
         </Pressable>
@@ -183,8 +184,8 @@ export function Commits({ props }: { props: Props }) {
   if (!limitParsed.ok) return <ErrorLine message={limitParsed.error} />;
   if (state === null) {
     return (
-      <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading commits…</Text>
+      <View style={{ padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Reading commits…</Text>
       </View>
     );
   }
@@ -195,7 +196,7 @@ export function Commits({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -212,10 +213,10 @@ export function Commits({ props }: { props: Props }) {
           borderBottomColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
           {state.branch ?? "HEAD"} vs {state.base}
         </Text>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           {commits.length} commit{commits.length === 1 ? "" : "s"}
         </Text>
       </View>
@@ -233,13 +234,13 @@ export function Commits({ props }: { props: Props }) {
             borderTopColor: theme.colors.border,
           }}
         >
-          <Text style={{ color: theme.colors.accent, fontFamily: "monospace", fontSize: 12 }}>
+          <Text style={{ color: theme.colors.accent, fontFamily: "monospace", fontSize: TEXT.xs }}>
             {c.shortSha}
           </Text>
-          <Text numberOfLines={1} style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1 }}>
+          <Text numberOfLines={1} style={{ color: theme.colors.foreground, fontSize: TEXT.xs, flex: 1 }}>
             {c.subject}
           </Text>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{c.author}</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{c.author}</Text>
         </View>
       ))}
     </View>
@@ -263,16 +264,16 @@ export function PullRequest() {
 
   if (state === null) {
     return (
-      <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading pull request…</Text>
+      <View style={{ padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Reading pull request…</Text>
       </View>
     );
   }
   if (!state.ok) return <ErrorLine message={state.message} />;
   if (!state.pullRequest) {
     return (
-      <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+      <View style={{ padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           No open pull request for {state.branch ?? "this branch"}
         </Text>
       </View>
@@ -283,7 +284,7 @@ export function PullRequest() {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -293,15 +294,15 @@ export function PullRequest() {
     >
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <ExternalLink href={pr.url}>
-          <Text style={{ color: theme.colors.accent, fontSize: 13.5, fontWeight: "600" }}>
+          <Text style={{ color: theme.colors.accent, fontSize: TEXT.sm, fontWeight: "500" }}>
             #{pr.number} {pr.title}
           </Text>
         </ExternalLink>
-        <Text style={{ color: theme.colors.statusSuccess, fontSize: 11.5, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.statusSuccess, fontSize: TEXT.xs, fontWeight: "500" }}>
           {pr.state}
         </Text>
       </View>
-      <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+      <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
         {pr.headRef} → {pr.baseRef} · Checks: {checkCounts(pr.checks)} · Review: {pr.review.state}
       </Text>
     </View>
@@ -333,8 +334,8 @@ export function Threads({ props }: { props: Props }) {
   if (!parsedIds.ok) return <ErrorLine message={parsedIds.error} />;
   if (state === null) {
     return (
-      <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading threads…</Text>
+      <View style={{ padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Reading threads…</Text>
       </View>
     );
   }
@@ -347,7 +348,7 @@ export function Threads({ props }: { props: Props }) {
           <View
             key={t.id}
             style={{
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -356,15 +357,15 @@ export function Threads({ props }: { props: Props }) {
             }}
           >
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600", flex: 1 }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", flex: 1 }}>
                 {t.title}
               </Text>
-              <Text style={{ color: theme.colors.accent, fontSize: 11.5 }}>
+              <Text style={{ color: theme.colors.accent, fontSize: TEXT.xs }}>
                 {threadStatusLabel(t)}
               </Text>
             </View>
             {t.lastMessage ? (
-              <Text numberOfLines={2} style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+              <Text numberOfLines={2} style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                 {t.lastMessage.text}
               </Text>
             ) : null}
@@ -394,8 +395,8 @@ export function Environments() {
 
   if (state === null) {
     return (
-      <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading environments…</Text>
+      <View style={{ padding: 10, borderRadius: RADIUS.md, backgroundColor: theme.colors.surface2 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Reading environments…</Text>
       </View>
     );
   }
@@ -407,7 +408,7 @@ export function Environments() {
         <View
           key={env.id}
           style={{
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface2,
@@ -416,15 +417,15 @@ export function Environments() {
           }}
         >
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-            <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
+            <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
               {env.name ?? env.id} {env.branch ? `(${env.branch})` : ""}
             </Text>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
               {env.kind} · {env.threadCounts.live} active
             </Text>
           </View>
           {env.path ? (
-            <Text style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: 11.5 }}>
+            <Text style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: TEXT.xs }}>
               {env.path}
             </Text>
           ) : null}
@@ -449,19 +450,19 @@ export function Acceptance({ props }: { props: Props }) {
       <View
         style={{
           padding: 10,
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           backgroundColor: theme.colors.surface2,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
           {verdictLine(verdict)}
         </Text>
       </View>
       <View
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           overflow: "hidden",
@@ -478,7 +479,7 @@ export function Acceptance({ props }: { props: Props }) {
               gap: 4,
             }}
           >
-            <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+            <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
               {crit.name}
             </Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -492,7 +493,7 @@ export function Acceptance({ props }: { props: Props }) {
                         ? theme.colors.statusWarning
                         : theme.colors.foregroundMuted;
                 return (
-                  <Text key={cIdx} style={{ color, fontSize: 11.5 }}>
+                  <Text key={cIdx} style={{ color, fontSize: TEXT.xs }}>
                     {report.columns[cIdx] ? `${report.columns[cIdx]}: ` : ""}
                     {checkLabel(chk)}
                   </Text>
@@ -519,7 +520,7 @@ export function Compare({ props }: { props: Props }) {
           key={idx}
           style={{
             flex: 1,
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface2,
@@ -527,7 +528,7 @@ export function Compare({ props }: { props: Props }) {
             gap: 4,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12, fontWeight: "600" }}>
+          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
             {img.label}
           </Text>
           <LoadedImageView src={img.src} alt={img.label} height={180} />
@@ -560,12 +561,12 @@ export function Transcript({ props }: { props: Props }) {
             gap: 6,
             paddingHorizontal: 10,
             paddingVertical: 5,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.accent,
           }}
         >
           <Icon name="Play" size={12} color={theme.colors.accentForeground} />
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 12, fontWeight: "600" }}>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xs, fontWeight: "500" }}>
             Play recording
           </Text>
         </Pressable>
@@ -576,7 +577,7 @@ export function Transcript({ props }: { props: Props }) {
           <View
             key={idx}
             style={{
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -585,19 +586,19 @@ export function Transcript({ props }: { props: Props }) {
             }}
           >
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                 {track.name}
               </Text>
               {comp ? (
-                <Text style={{ color: theme.colors.accent, fontSize: 11.5 }}>
+                <Text style={{ color: theme.colors.accent, fontSize: TEXT.xs }}>
                   {comp.wer !== null ? `WER ${formatWer(comp.wer)} · ` : ""}
                   {werCountsText(comp.counts)}
                 </Text>
               ) : (
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>Reference</Text>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Reference</Text>
               )}
             </View>
-            <Text selectable style={{ color: theme.colors.foreground, fontSize: 12.5, lineHeight: 19 }}>
+            <Text selectable style={{ color: theme.colors.foreground, fontSize: TEXT.xs, lineHeight: 19 }}>
               {track.words.map((w) => w.text).join(" ")}
             </Text>
           </View>
@@ -618,7 +619,7 @@ export function Provenance({ props }: { props: Props }) {
 
   return (
     <View style={{ gap: 8 }}>
-      <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+      <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
         {chainSummary(provenance)}
       </Text>
       {provenance.mismatches.map((m, idx) => (
@@ -626,13 +627,13 @@ export function Provenance({ props }: { props: Props }) {
           key={idx}
           style={{
             padding: 8,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.statusDanger,
           }}
         >
-          <Text style={{ color: theme.colors.statusDanger, fontSize: 12 }}>
+          <Text style={{ color: theme.colors.statusDanger, fontSize: TEXT.xs }}>
             {mismatchText(provenance.stages, m)}
           </Text>
         </View>
@@ -643,7 +644,7 @@ export function Provenance({ props }: { props: Props }) {
             key={idx}
             style={{
               padding: 10,
-              borderRadius: 8,
+              borderRadius: RADIUS.md,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -651,13 +652,13 @@ export function Provenance({ props }: { props: Props }) {
             }}
           >
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
                 {idx + 1}. {stage.name}
               </Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{stage.status}</Text>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{stage.status}</Text>
             </View>
             {stage.facts.length > 0 ? (
-              <Text selectable style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontFamily: "monospace" }}>
+              <Text selectable style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}>
                 {stage.facts.map((f) => `${f.key}: ${f.value}`).join(" · ")}
               </Text>
             ) : null}

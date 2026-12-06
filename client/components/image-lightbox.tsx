@@ -1,3 +1,4 @@
+import { TEXT } from "../theme";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Image,
@@ -219,12 +220,12 @@ export function ImageLightbox({
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.94)" },
   header: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8 },
-  title: { flex: 1, color: "#f4f4f5", fontSize: 13, fontWeight: "600" },
-  percent: { color: "#a1a1aa", fontSize: 12 },
+  title: { flex: 1, color: "#f4f4f5", fontSize: TEXT.sm, fontWeight: "500" },
+  percent: { color: "#a1a1aa", fontSize: TEXT.xs },
   loading: { textAlign: "center", marginTop: 40 },
   close: { paddingHorizontal: 14, paddingVertical: 8 },
   closeText: { color: "#f4f4f5", fontSize: 24 },
   stage: { flex: 1 },
   webStage: { flex: 1, overflow: "hidden" },
-  hint: { color: "#a1a1aa", fontSize: 12, textAlign: "center", paddingVertical: 8 },
+  hint: { color: "#a1a1aa", fontSize: TEXT.xs, textAlign: "center", paddingVertical: 8 },
 });

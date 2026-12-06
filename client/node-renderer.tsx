@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "./theme";
 import React, { Component, type ComponentClass, type ComponentType, type ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import type { ComponentName } from "../shared/core/catalog";
@@ -28,7 +29,7 @@ export function ErrorLine({ message }: { message: string }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.statusDanger,
         backgroundColor: theme.colors.surface1,
@@ -36,7 +37,7 @@ export function ErrorLine({ message }: { message: string }) {
         paddingVertical: 6,
       }}
     >
-      <Text selectable style={{ color: theme.colors.statusDanger, fontSize: 12 }}>
+      <Text selectable style={{ color: theme.colors.statusDanger, fontSize: TEXT.xs }}>
         {message}
       </Text>
     </View>
@@ -54,7 +55,7 @@ export function LoadingPlaceholder({
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface1,
@@ -62,7 +63,7 @@ export function LoadingPlaceholder({
         paddingVertical: 10,
       }}
     >
-      <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+      <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
         {component ? `Loading ${component} (${path})…` : `Loading ${path}…`}
       </Text>
     </View>

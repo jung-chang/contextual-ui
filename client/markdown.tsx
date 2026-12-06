@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "./theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { openExternalUrl } from "@getpaseo/plugin/client";
 import React, { useMemo } from "react";
@@ -42,7 +43,7 @@ function BlockView({
 }) {
   const body = {
     color: color ?? theme.colors.foreground,
-    fontSize: 13.5,
+    fontSize: TEXT.sm,
     lineHeight: 20,
   };
 
@@ -62,7 +63,7 @@ function BlockView({
     return (
       <View
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface2,
@@ -74,7 +75,7 @@ function BlockView({
           style={{
             color: theme.colors.foreground,
             fontFamily: "monospace",
-            fontSize: 12,
+            fontSize: TEXT.xs,
             lineHeight: 18,
           }}
         >
@@ -159,7 +160,7 @@ function Spans({ content, theme }: { content: Inline[]; theme: PluginTheme }) {
               key={index}
               style={{
                 fontFamily: "monospace",
-                fontSize: 12,
+                fontSize: TEXT.xs,
                 color: theme.colors.accent,
                 backgroundColor: theme.colors.surface2,
               }}

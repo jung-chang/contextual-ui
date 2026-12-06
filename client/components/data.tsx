@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import { Icon, copyText, useToast } from "@getpaseo/plugin/client/react-native";
 import { InlineMarkdown } from "../markdown";
 import React, { useMemo, useState } from "react";
@@ -47,7 +48,7 @@ export function Table({ props }: { props: Props }) {
       <ScrollView horizontal showsHorizontalScrollIndicator={!compact}>
         <View
           style={{
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             overflow: "hidden",
@@ -67,7 +68,7 @@ export function Table({ props }: { props: Props }) {
                 key={`${col}:${idx}`}
                 style={{ flex: 1, minWidth: 110, paddingHorizontal: 10, paddingVertical: 8 }}
               >
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12, fontWeight: "600" }}>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontWeight: "500" }}>
                   {col}
                 </Text>
               </View>
@@ -101,7 +102,7 @@ export function Table({ props }: { props: Props }) {
                       {isNode(cell) ? (
                         <RenderNode node={cell} />
                       ) : (
-                        <Text selectable style={{ color: theme.colors.foreground, fontSize: 12.5 }}>
+                        <Text selectable style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>
                           {text(cell)}
                         </Text>
                       )}
@@ -180,15 +181,15 @@ export function Chart({ props }: { props: Props }) {
           return (
             <View key={`${slice.label}:${idx}`} style={{ gap: 4 }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>{slice.label}</Text>
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{slice.label}</Text>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                   {fmtVal(slice.value)} ({pct}%)
                 </Text>
               </View>
               <View
                 style={{
                   height: 10,
-                  borderRadius: 5,
+                  borderRadius: RADIUS.full,
                   backgroundColor: theme.colors.surface2,
                   overflow: "hidden",
                 }}
@@ -198,7 +199,7 @@ export function Chart({ props }: { props: Props }) {
                     width: `${Math.max(2, Math.min(100, pct))}%`,
                     height: "100%",
                     backgroundColor: toneColor(theme, first.tone),
-                    borderRadius: 5,
+                    borderRadius: RADIUS.sm,
                   }}
                 />
               </View>
@@ -218,7 +219,7 @@ export function Chart({ props }: { props: Props }) {
           <View style={{ flexDirection: "row", gap: 4, paddingLeft: 80 }}>
             {labels.map((l, idx) => (
               <View key={idx} style={{ width: 54, alignItems: "center" }}>
-                <Text numberOfLines={1} style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
+                <Text numberOfLines={1} style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                   {l}
                 </Text>
               </View>
@@ -228,7 +229,7 @@ export function Chart({ props }: { props: Props }) {
             <View key={rIdx} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
               <Text
                 numberOfLines={1}
-                style={{ width: 76, color: theme.colors.foregroundMuted, fontSize: 11.5 }}
+                style={{ width: 76, color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}
               >
                 {row.name}
               </Text>
@@ -241,7 +242,7 @@ export function Chart({ props }: { props: Props }) {
                     style={{
                       width: 54,
                       height: 28,
-                      borderRadius: 4,
+                      borderRadius: RADIUS.sm,
                       backgroundColor: theme.colors.surface2,
                       borderWidth: StyleSheet.hairlineWidth,
                       borderColor: theme.colors.border,
@@ -250,7 +251,7 @@ export function Chart({ props }: { props: Props }) {
                       opacity: v > 0 ? intensity : 0.4,
                     }}
                   >
-                    <Text style={{ color: theme.colors.foreground, fontSize: 11 }}>{formatNumber(v)}</Text>
+                    <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{formatNumber(v)}</Text>
                   </View>
                 );
               })}
@@ -274,11 +275,11 @@ export function Chart({ props }: { props: Props }) {
                 style={{
                   width: 8,
                   height: 8,
-                  borderRadius: 4,
+                  borderRadius: RADIUS.full,
                   backgroundColor: toneColor(theme, s.tone),
                 }}
               />
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{s.name}</Text>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{s.name}</Text>
             </View>
           ))}
         </View>
@@ -287,8 +288,8 @@ export function Chart({ props }: { props: Props }) {
         {labels.map((label, lIdx) => (
           <View key={`${label}:${lIdx}`} style={{ gap: 4 }}>
             <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>{label}</Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{label}</Text>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                 {series
                   .map((s) => {
                     const v = s.values[lIdx];
@@ -306,7 +307,7 @@ export function Chart({ props }: { props: Props }) {
                     key={sIdx}
                     style={{
                       height: series.length > 1 ? 7 : 9,
-                      borderRadius: 4,
+                      borderRadius: RADIUS.sm,
                       backgroundColor: theme.colors.surface2,
                       overflow: "hidden",
                     }}
@@ -316,7 +317,7 @@ export function Chart({ props }: { props: Props }) {
                         width: `${pct}%`,
                         height: "100%",
                         backgroundColor: toneColor(theme, s.tone),
-                        borderRadius: 4,
+                        borderRadius: RADIUS.sm,
                       }}
                     />
                   </View>
@@ -353,14 +354,14 @@ export function Sparkline({ props }: { props: Props }) {
               style={{
                 width: 4,
                 height: h,
-                borderRadius: 2,
+                borderRadius: RADIUS.full,
                 backgroundColor: color,
               }}
             />
           );
         })}
       </View>
-      <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+      <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
         {formatNumber(values[values.length - 1]!)}
       </Text>
     </View>
@@ -379,18 +380,18 @@ export function Progress({ props }: { props: Props }) {
   return (
     <View style={{ gap: 4 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        {label ? <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>{label}</Text> : <View />}
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{pct}%</Text>
+        {label ? <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{label}</Text> : <View />}
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{pct}%</Text>
       </View>
       <View
         style={{
           height: 8,
-          borderRadius: 4,
+          borderRadius: RADIUS.full,
           backgroundColor: theme.colors.surface2,
           overflow: "hidden",
         }}
       >
-        <View style={{ width: `${pct}%`, height: "100%", backgroundColor: color, borderRadius: 4 }} />
+        <View style={{ width: `${pct}%`, height: "100%", backgroundColor: color, borderRadius: RADIUS.sm }} />
       </View>
     </View>
   );
@@ -410,7 +411,7 @@ export function Gauge({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 10,
+        borderRadius: RADIUS.lg,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -419,13 +420,13 @@ export function Gauge({ props }: { props: Props }) {
       }}
     >
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{label ?? "Gauge"}</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{label ?? "Gauge"}</Text>
         <Text style={{ color, fontSize: 18, fontWeight: "700" }}>
-          {formatNumber(value)} <Text style={{ fontSize: 11, fontWeight: "400" }}>/ {formatNumber(max)}</Text>
+          {formatNumber(value)} <Text style={{ fontSize: TEXT.xs, fontWeight: "400" }}>/ {formatNumber(max)}</Text>
         </Text>
       </View>
-      <View style={{ height: 10, borderRadius: 5, backgroundColor: theme.colors.surface1, overflow: "hidden" }}>
-        <View style={{ width: `${pct}%`, height: "100%", backgroundColor: color, borderRadius: 5 }} />
+      <View style={{ height: 10, borderRadius: RADIUS.full, backgroundColor: theme.colors.surface1, overflow: "hidden" }}>
+        <View style={{ width: `${pct}%`, height: "100%", backgroundColor: color, borderRadius: RADIUS.full }} />
       </View>
     </View>
   );
@@ -450,7 +451,7 @@ export function SegmentedBar({ props }: { props: Props }) {
         style={{
           flexDirection: "row",
           height: 12,
-          borderRadius: 6,
+          borderRadius: RADIUS.full,
           overflow: "hidden",
           backgroundColor: theme.colors.surface2,
           gap: 2,
@@ -474,8 +475,8 @@ export function SegmentedBar({ props }: { props: Props }) {
           const t = part.tone === "neutral" ? tones[idx % tones.length]! : part.tone;
           return (
             <View key={idx} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: toneColor(theme, t) }} />
-              <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>
+              <View style={{ width: 8, height: 8, borderRadius: RADIUS.full, backgroundColor: toneColor(theme, t) }} />
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>
                 {part.label}:{" "}
                 <Text style={{ color: theme.colors.foregroundMuted }}>
                   {formatNumber(part.value)}
@@ -519,7 +520,7 @@ export function Steps({ props }: { props: Props }) {
               style={{
                 width: 22,
                 height: 22,
-                borderRadius: 11,
+                borderRadius: RADIUS.full,
                 borderWidth: 1.5,
                 borderColor: color,
                 backgroundColor: theme.colors.surface2,
@@ -528,14 +529,14 @@ export function Steps({ props }: { props: Props }) {
                 marginTop: 1,
               }}
             >
-              <Text style={{ color, fontSize: 11, fontWeight: "700" }}>{idx + 1}</Text>
+              <Text style={{ color, fontSize: TEXT.xs, fontWeight: "700" }}>{idx + 1}</Text>
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text selectable style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
+              <Text selectable style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
                 {title}
               </Text>
               {detail ? (
-                <Text selectable style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+                <Text selectable style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                   <InlineMarkdown text={detail} theme={theme} />
                 </Text>
               ) : null}
@@ -560,22 +561,22 @@ export function Timeline({ props }: { props: Props }) {
             style={{
               width: 8,
               height: 8,
-              borderRadius: 4,
+              borderRadius: RADIUS.full,
               backgroundColor: toneColor(theme, entry.tone),
               marginTop: 6,
             }}
           />
           <View style={{ flex: 1, gap: 2 }}>
             <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-              <Text selectable style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600", flex: 1 }}>
+              <Text selectable style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500", flex: 1 }}>
                 {entry.title}
               </Text>
               {entry.time ? (
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{entry.time}</Text>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{entry.time}</Text>
               ) : null}
             </View>
             {entry.detail ? (
-              <Text selectable style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+              <Text selectable style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                 <InlineMarkdown text={entry.detail} theme={theme} />
               </Text>
             ) : null}
@@ -606,7 +607,7 @@ export function Calendar({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 10,
+        borderRadius: RADIUS.lg,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -615,19 +616,19 @@ export function Calendar({ props }: { props: Props }) {
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <Text style={{ color: theme.colors.foreground, fontSize: 13.5, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "500" }}>
           {monthKey(month)}
         </Text>
         <View style={{ flexDirection: "row", gap: 6 }}>
           <Pressable
             onPress={() => setMonth((m) => addMonths(m, -1))}
-            style={{ padding: 4, borderRadius: 4, backgroundColor: theme.colors.surface1 }}
+            style={{ padding: 4, borderRadius: RADIUS.sm, backgroundColor: theme.colors.surface1 }}
           >
             <Icon name="ChevronLeft" size={14} color={theme.colors.foreground} />
           </Pressable>
           <Pressable
             onPress={() => setMonth((m) => addMonths(m, 1))}
-            style={{ padding: 4, borderRadius: 4, backgroundColor: theme.colors.surface1 }}
+            style={{ padding: 4, borderRadius: RADIUS.sm, backgroundColor: theme.colors.surface1 }}
           >
             <Icon name="ChevronRight" size={14} color={theme.colors.foreground} />
           </Pressable>
@@ -644,7 +645,7 @@ export function Calendar({ props }: { props: Props }) {
                 style={{
                   flex: 1,
                   minHeight: 44,
-                  borderRadius: 6,
+                  borderRadius: RADIUS.md,
                   padding: 4,
                   backgroundColor: day === null ? "transparent" : theme.colors.surface1,
                   borderWidth: StyleSheet.hairlineWidth,
@@ -653,13 +654,13 @@ export function Calendar({ props }: { props: Props }) {
                 }}
               >
                 {day !== null ? (
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 10.5 }}>{day}</Text>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xxs }}>{day}</Text>
                 ) : null}
                 {dayEvents.slice(0, 2).map((ev, eIdx) => (
                   <Text
                     key={eIdx}
                     numberOfLines={1}
-                    style={{ color: toneColor(theme, ev.tone), fontSize: 10, fontWeight: "500" }}
+                    style={{ color: toneColor(theme, ev.tone), fontSize: TEXT.xxs, fontWeight: "500" }}
                   >
                     {ev.title}
                   </Text>
@@ -688,10 +689,10 @@ export function CalendarHeatmap({ props }: { props: Props }) {
   return (
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "500" }}>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
           {label ?? "Activity"}
         </Text>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           {formatNumber(stats.total)} total · {stats.active} active days
           {stats.peak ? ` · peak ${formatNumber(stats.peak.value)} (${dayLabel(stats.peak.day)})` : ""}
         </Text>
@@ -740,7 +741,7 @@ export function Tree({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -774,7 +775,7 @@ export function Tree({ props }: { props: Props }) {
                 size={13}
                 color={item.folder ? theme.colors.accent : theme.colors.foregroundMuted}
               />
-              <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 12 }}>
+              <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs }}>
                 {item.label}
               </Text>
             </View>
@@ -782,7 +783,7 @@ export function Tree({ props }: { props: Props }) {
               isNode(item.note) ? (
                 <RenderNode node={item.note} />
               ) : (
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
                   {text(item.note)}
                 </Text>
               )
@@ -808,7 +809,7 @@ export function Code({ props }: { props: Props }) {
       style={{
         color: theme.colors.foreground,
         fontFamily: "monospace",
-        fontSize: 12,
+        fontSize: TEXT.xs,
         lineHeight: 18,
       }}
     >
@@ -819,7 +820,7 @@ export function Code({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -837,7 +838,7 @@ export function Code({ props }: { props: Props }) {
           borderBottomColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontFamily: "monospace" }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}>
           {language ?? "code"}
         </Text>
         <Pressable
@@ -872,7 +873,7 @@ export function Snippet({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -893,7 +894,7 @@ export function Snippet({ props }: { props: Props }) {
           borderBottomColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.accent, fontSize: 11.5, fontFamily: "monospace" }}>
+        <Text style={{ color: theme.colors.accent, fontSize: TEXT.xs, fontFamily: "monospace" }}>
           {filePath}:{Math.round(from)}
         </Text>
       </Pressable>
@@ -907,7 +908,7 @@ export function Snippet({ props }: { props: Props }) {
                   textAlign: "right",
                   color: theme.colors.foregroundMuted,
                   fontFamily: "monospace",
-                  fontSize: 11.5,
+                  fontSize: TEXT.xs,
                 }}
               >
                 {Math.round(from) + idx}
@@ -917,7 +918,7 @@ export function Snippet({ props }: { props: Props }) {
                 style={{
                   color: theme.colors.foreground,
                   fontFamily: "monospace",
-                  fontSize: 12,
+                  fontSize: TEXT.xs,
                 }}
               >
                 {line}
@@ -938,7 +939,7 @@ export function Diff({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 8,
+        borderRadius: RADIUS.md,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -971,7 +972,7 @@ export function Diff({ props }: { props: Props }) {
                   style={{
                     color,
                     fontFamily: "monospace",
-                    fontSize: 12,
+                    fontSize: TEXT.xs,
                     lineHeight: 17,
                   }}
                 >

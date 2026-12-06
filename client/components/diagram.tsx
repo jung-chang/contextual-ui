@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { Icon, Modal, ScrollView as SheetScrollView } from "@getpaseo/plugin/client/react-native";
 import React, { useMemo, useState } from "react";
@@ -62,14 +63,14 @@ export function Diagram({ props }: { props: Props }) {
     return (
       <View
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface2,
           padding: 10,
         }}
       >
-        <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 12 }}>
+        <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs }}>
           {source}
         </Text>
       </View>
@@ -99,11 +100,11 @@ export function Diagram({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 8,
             paddingVertical: 4,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
           }}
         >
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>−</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>−</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -111,11 +112,11 @@ export function Diagram({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 8,
             paddingVertical: 4,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
           }}
         >
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
             {Math.round(zoom * 100)}%
           </Text>
         </Pressable>
@@ -125,11 +126,11 @@ export function Diagram({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 8,
             paddingVertical: 4,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
           }}
         >
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>+</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>+</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -137,11 +138,11 @@ export function Diagram({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 8,
             paddingVertical: 4,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
           }}
         >
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
             {showCode ? "Diagram" : "Mermaid"}
           </Text>
         </Pressable>
@@ -151,7 +152,7 @@ export function Diagram({ props }: { props: Props }) {
           style={{
             paddingHorizontal: 8,
             paddingVertical: 4,
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             backgroundColor: theme.colors.surface2,
           }}
         >
@@ -164,14 +165,14 @@ export function Diagram({ props }: { props: Props }) {
       {showCode ? (
         <View
           style={{
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface2,
             padding: 10,
           }}
         >
-          <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 12 }}>
+          <Text selectable style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs }}>
             {source}
           </Text>
         </View>
@@ -203,7 +204,7 @@ export function Diagram({ props }: { props: Props }) {
       {selectedDetail !== null ? (
         <View
           style={{
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface2,
@@ -212,7 +213,7 @@ export function Diagram({ props }: { props: Props }) {
           }}
         >
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-            <Text style={{ color: theme.colors.accent, fontSize: 12, fontWeight: "600" }}>
+            <Text style={{ color: theme.colors.accent, fontSize: TEXT.xs, fontWeight: "500" }}>
               {selectedDetail.key}
             </Text>
             <Pressable onPress={() => setSelectedDetail(null)}>
@@ -342,7 +343,7 @@ function NodeView({
         numberOfLines={2}
         style={{
           color: theme.colors.foreground,
-          fontSize: 12,
+          fontSize: TEXT.xs,
           fontWeight: hasDetail ? "600" : "400",
           textAlign: "center",
         }}
@@ -405,7 +406,7 @@ function EdgeView({ edge, theme }: { edge: LaidOutEdge; theme: PluginTheme }) {
             style={{
               color: theme.colors.foregroundMuted,
               backgroundColor: theme.colors.surface1,
-              fontSize: 10.5,
+              fontSize: TEXT.xxs,
               paddingHorizontal: 4,
             }}
           >
@@ -450,7 +451,7 @@ function SequenceView({
               top: 4,
               width: col.width,
               height: box.headerHeight - 8,
-              borderRadius: 6,
+              borderRadius: RADIUS.md,
               borderWidth: 1,
               borderColor: theme.colors.border,
               backgroundColor: theme.colors.surface2,
@@ -459,7 +460,7 @@ function SequenceView({
               paddingHorizontal: 6,
             }}
           >
-            <Text numberOfLines={1} style={{ color: theme.colors.foreground, fontSize: 12, fontWeight: "600" }}>
+            <Text numberOfLines={1} style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
               {col.label}
             </Text>
           </View>
@@ -480,13 +481,13 @@ function SequenceView({
                 top: y - 12,
                 width: 120,
                 padding: 4,
-                borderRadius: 4,
+                borderRadius: RADIUS.sm,
                 backgroundColor: theme.colors.surface2,
                 borderWidth: StyleSheet.hairlineWidth,
                 borderColor: theme.colors.border,
               }}
             >
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, textAlign: "center" }}>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, textAlign: "center" }}>
                 {ev.text}
               </Text>
             </View>
@@ -500,7 +501,7 @@ function SequenceView({
           <View key={idx} style={{ position: "absolute", left, top: y - 14, width }}>
             <Text
               numberOfLines={1}
-              style={{ color: theme.colors.foreground, fontSize: 11, textAlign: "center", marginBottom: 2 }}
+              style={{ color: theme.colors.foreground, fontSize: TEXT.xs, textAlign: "center", marginBottom: 2 }}
             >
               {ev.text}
             </Text>

@@ -1,3 +1,4 @@
+import { RADIUS, TEXT, toShadcnTheme } from "./theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { openExternalUrl, usePaseo, type PluginTimelineItemProps } from "@getpaseo/plugin/client";
 import { Icon, copyText, useRevealedText, useToast } from "@getpaseo/plugin/client/react-native";
@@ -158,7 +159,7 @@ export function LiveUi({
       superseded,
       agentId,
       blockKey,
-      theme,
+      theme: toShadcnTheme(theme),
       compact,
       platform,
       async run(actions) {
@@ -239,7 +240,7 @@ function SourceFooter({
     <View style={{ gap: 4 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         {label ? (
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontFamily: "monospace" }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontFamily: "monospace" }}>
             {label}
           </Text>
         ) : (
@@ -247,7 +248,7 @@ function SourceFooter({
         )}
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           {diagnostics.length > 0 ? (
-            <Text style={{ color: theme.colors.statusWarning, fontSize: 11 }}>
+            <Text style={{ color: theme.colors.statusWarning, fontSize: TEXT.xs }}>
               {diagnostics.length} warning{diagnostics.length === 1 ? "" : "s"}
             </Text>
           ) : null}
@@ -256,7 +257,7 @@ function SourceFooter({
             style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
           >
             <Icon name="Code" size={11} color={theme.colors.foregroundMuted} />
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
               {open ? "Hide source" : "Source"}
               {fileCount > 0 ? ` (${fileCount} file${fileCount === 1 ? "" : "s"})` : ""}
             </Text>
@@ -266,7 +267,7 @@ function SourceFooter({
       {open ? (
         <View
           style={{
-            borderRadius: 8,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface2,
@@ -275,7 +276,7 @@ function SourceFooter({
           }}
         >
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>Spec source</Text>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Spec source</Text>
             <Pressable
               onPress={() => {
                 void copyText(source).then(
@@ -289,7 +290,7 @@ function SourceFooter({
           </View>
           <Text
             selectable
-            style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 11.5 }}
+            style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs }}
           >
             {source}
           </Text>
@@ -304,7 +305,7 @@ function SourceFooter({
                         ? theme.colors.statusDanger
                         : theme.colors.statusWarning,
                     fontFamily: "monospace",
-                    fontSize: 11,
+                    fontSize: TEXT.xs,
                   }}
                 >
                   {d.line}:{d.column} {d.severity}: {d.message}
@@ -348,14 +349,14 @@ export function AppBlockView({
     return (
       <View
         style={{
-          borderRadius: 12,
+          borderRadius: RADIUS.lg,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface1,
           padding: 16,
         }}
       >
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>Building app…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Building app…</Text>
       </View>
     );
   }
@@ -364,7 +365,7 @@ export function AppBlockView({
     <View style={{ gap: 6, marginVertical: 4 }}>
       <View
         style={{
-          borderRadius: 12,
+          borderRadius: RADIUS.lg,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface1,
@@ -376,19 +377,19 @@ export function AppBlockView({
           <View ref={containerRef} style={{ width: "100%", minHeight: height }} />
         ) : (
           <View style={{ gap: 6 }}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
               Interactive HTML app (open on desktop or web to run):
             </Text>
             <Text
               selectable
-              style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: 11.5 }}
+              style={{ color: theme.colors.foreground, fontFamily: "monospace", fontSize: TEXT.xs }}
             >
               {html}
             </Text>
           </View>
         )}
         {error ? (
-          <Text style={{ color: theme.colors.statusDanger, fontSize: 11.5 }}>{error}</Text>
+          <Text style={{ color: theme.colors.statusDanger, fontSize: TEXT.xs }}>{error}</Text>
         ) : null}
       </View>
       <SourceFooter source={html} diagnostics={[]} fileCount={0} theme={theme} />
@@ -436,21 +437,21 @@ export function SpecBlockView({
       return (
         <View
           style={{
-            borderRadius: 12,
+            borderRadius: RADIUS.lg,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface1,
             padding: 16,
           }}
         >
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>Building UI…</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>Building UI…</Text>
         </View>
       );
     }
     return (
       <View
         style={{
-          borderRadius: 10,
+          borderRadius: RADIUS.lg,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.statusDanger,
           backgroundColor: theme.colors.surface1,
@@ -458,13 +459,13 @@ export function SpecBlockView({
           gap: 6,
         }}
       >
-        <Text style={{ color: theme.colors.statusDanger, fontSize: 12.5, fontWeight: "600" }}>
+        <Text style={{ color: theme.colors.statusDanger, fontSize: TEXT.xs, fontWeight: "500" }}>
           This UI couldn&apos;t be rendered
         </Text>
         {result.diagnostics.map((d, idx) => (
           <Text
             key={idx}
-            style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: 11.5 }}
+            style={{ color: theme.colors.foregroundMuted, fontFamily: "monospace", fontSize: TEXT.xs }}
           >
             {d.line}:{d.column} {d.severity}: {d.message}
           </Text>
@@ -502,13 +503,14 @@ export function TimelineBlockItem({
   agentId,
   item,
   timestamp,
-  theme,
+  theme: hostTheme,
   layout,
   playAudio,
 }: PluginTimelineItemProps<GenUiBlockData> & {
   playAudio: UiRuntime["playAudio"];
 }) {
   const paseo = usePaseo();
+  const theme = toShadcnTheme(hostTheme);
   const { language, code, complete, fenceIndex, messageId } = item.data;
   const stateKey = `paseo.genui:${agentId}:${messageId ?? timestamp.getTime()}:${fenceIndex}`;
 

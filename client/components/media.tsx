@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import React, { useEffect, useMemo, useState } from "react";
@@ -25,13 +26,13 @@ export function ImageSearch({ props }: { props: Props }) {
       <View
         style={{
           height,
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           backgroundColor: theme.colors.surface2,
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
           Searching photo for “{query}”…
         </Text>
       </View>
@@ -41,14 +42,14 @@ export function ImageSearch({ props }: { props: Props }) {
     return (
       <View
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface2,
           padding: 10,
         }}
       >
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{found.error}</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{found.error}</Text>
       </View>
     );
   }
@@ -58,12 +59,12 @@ export function ImageSearch({ props }: { props: Props }) {
       <LoadedImageView src={found.image.url} alt={alt} height={height} />
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
         <ExternalLink href={found.image.sourceUrl}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
             {found.image.title}
           </Text>
         </ExternalLink>
         {found.image.creator || found.image.license ? (
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
             · {[found.image.creator, found.image.license].filter(Boolean).join(" · ")}
           </Text>
         ) : null}
@@ -139,7 +140,7 @@ export function Gallery({ props }: { props: Props }) {
               onPress={() => setSelected(item)}
               style={{
                 flex: 1,
-                borderRadius: 8,
+                borderRadius: RADIUS.md,
                 borderWidth: StyleSheet.hairlineWidth,
                 borderColor: theme.colors.border,
                 backgroundColor: theme.colors.surface2,
@@ -257,7 +258,7 @@ export function MapView({ props }: { props: Props }) {
   return (
     <View
       style={{
-        borderRadius: 10,
+        borderRadius: RADIUS.lg,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface2,
@@ -294,7 +295,7 @@ export function MapView({ props }: { props: Props }) {
                   top: pt.top - 11,
                   width: 22,
                   height: 22,
-                  borderRadius: 11,
+                  borderRadius: RADIUS.full,
                   backgroundColor: theme.colors.accent,
                   borderWidth: 2,
                   borderColor: theme.colors.surface0,
@@ -302,7 +303,7 @@ export function MapView({ props }: { props: Props }) {
                   justifyContent: "center",
                 }}
               >
-                <Text style={{ color: theme.colors.accentForeground, fontSize: 10, fontWeight: "700" }}>
+                <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xxs, fontWeight: "700" }}>
                   {idx + 1}
                 </Text>
               </View>
@@ -314,26 +315,26 @@ export function MapView({ props }: { props: Props }) {
               style={{
                 width: 26,
                 height: 26,
-                borderRadius: 6,
+                borderRadius: RADIUS.md,
                 backgroundColor: theme.colors.surface0,
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <Text style={{ color: theme.colors.foreground, fontSize: 14, fontWeight: "700" }}>+</Text>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "700" }}>+</Text>
             </Pressable>
             <Pressable
               onPress={() => setZoomDelta((d) => d - 1)}
               style={{
                 width: 26,
                 height: 26,
-                borderRadius: 6,
+                borderRadius: RADIUS.md,
                 backgroundColor: theme.colors.surface0,
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <Text style={{ color: theme.colors.foreground, fontSize: 14, fontWeight: "700" }}>−</Text>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, fontWeight: "700" }}>−</Text>
             </Pressable>
           </View>
         </View>
@@ -345,29 +346,29 @@ export function MapView({ props }: { props: Props }) {
               style={{
                 width: 20,
                 height: 20,
-                borderRadius: 10,
+                borderRadius: RADIUS.full,
                 backgroundColor: theme.colors.accent,
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <Text style={{ color: theme.colors.accentForeground, fontSize: 10.5, fontWeight: "700" }}>
+              <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.xxs, fontWeight: "700" }}>
                 {idx + 1}
               </Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                 {p.name}
                 {route && idx < places.length - 1 ? " →" : ""}
               </Text>
               {p.note ? (
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{p.note}</Text>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{p.note}</Text>
               ) : null}
             </View>
           </View>
         ))}
         {geoError ? (
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>{geoError}</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{geoError}</Text>
         ) : null}
       </View>
     </View>
@@ -395,7 +396,7 @@ export function Hotspots({ props }: { props: Props }) {
                 alignItems: "flex-start",
                 gap: 8,
                 padding: 8,
-                borderRadius: 8,
+                borderRadius: RADIUS.md,
                 borderWidth: isSelected ? 1.5 : StyleSheet.hairlineWidth,
                 borderColor: isSelected ? theme.colors.foregroundMuted : theme.colors.border,
                 backgroundColor: theme.colors.surface2,
@@ -405,7 +406,7 @@ export function Hotspots({ props }: { props: Props }) {
                 style={{
                   width: 20,
                   height: 20,
-                  borderRadius: 10,
+                  borderRadius: RADIUS.full,
                   backgroundColor: isSelected ? theme.colors.accent : theme.colors.surface1,
                   alignItems: "center",
                   justifyContent: "center",
@@ -414,7 +415,7 @@ export function Hotspots({ props }: { props: Props }) {
                 <Text
                   style={{
                     color: isSelected ? theme.colors.accentForeground : theme.colors.foreground,
-                    fontSize: 11,
+                    fontSize: TEXT.xs,
                     fontWeight: "700",
                   }}
                 >
@@ -422,11 +423,11 @@ export function Hotspots({ props }: { props: Props }) {
                 </Text>
               </View>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
+                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                   {pt.title}
                 </Text>
                 {pt.text ? (
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{pt.text}</Text>
+                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{pt.text}</Text>
                 ) : null}
               </View>
             </Pressable>

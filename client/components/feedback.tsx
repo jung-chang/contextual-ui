@@ -1,3 +1,4 @@
+import { RADIUS, TEXT } from "../theme";
 // Comments, inline edits and "Other…" boxes. None of them sends anything: each
 // writes one entry into the chat's reply queue, which the next Send carries.
 import { Icon, TextInput } from "@getpaseo/plugin/client/react-native";
@@ -120,7 +121,7 @@ function ItemFeedback({
             <Icon name="MessageSquare" size={12} color={theme.colors.foregroundMuted} />
           </View>
           <Pressable disabled={!open} onPress={startComment} style={{ flex: 1 }}>
-            <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{note.comment}</Text>
+            <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{note.comment}</Text>
           </Pressable>
           {open ? (
             <Pressable accessibilityRole="button" accessibilityLabel="Remove comment" onPress={() => onChange({ ...note, comment: undefined })}>
@@ -157,7 +158,7 @@ function QuietAction({ icon, label, onPress }: { icon?: string; label: string; o
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
       {icon ? <Icon name={icon} size={12} color={theme.colors.foregroundMuted} /> : null}
-      <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{label}</Text>
+      <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{label}</Text>
     </Pressable>
   );
 }
@@ -192,14 +193,14 @@ function Editor({
           placeholderTextColor={theme.colors.foregroundMuted}
           onChangeText={(next) => onChange({ ...fields, [field]: next })}
           style={{
-            borderRadius: 6,
+            borderRadius: RADIUS.md,
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: theme.colors.border,
             backgroundColor: theme.colors.surface1,
             color: theme.colors.foreground,
             paddingHorizontal: 8,
             paddingVertical: 6,
-            fontSize: 12.5,
+            fontSize: TEXT.xs,
             minHeight: multiline || field === "detail" ? 56 : undefined,
           }}
         />
@@ -221,13 +222,13 @@ function SmallButton({ label, primary = false, onPress }: { label: string; prima
       style={{
         paddingHorizontal: 10,
         paddingVertical: 5,
-        borderRadius: 6,
+        borderRadius: RADIUS.md,
         backgroundColor: primary ? theme.colors.accent : theme.colors.surface2,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: primary ? theme.colors.accent : theme.colors.border,
       }}
     >
-      <Text style={{ color: primary ? theme.colors.accentForeground : theme.colors.foreground, fontSize: 12, fontWeight: "600" }}>
+      <Text style={{ color: primary ? theme.colors.accentForeground : theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
         {label}
       </Text>
     </Pressable>
@@ -253,7 +254,7 @@ export function Other({ props }: { props: Props }) {
         <View style={{ paddingTop: 2 }}>
           <Icon name="MessageSquare" size={12} color={theme.colors.foregroundMuted} />
         </View>
-        <Text style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1 }}>{queued}</Text>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, flex: 1 }}>{queued}</Text>
         <QuietAction
           label="Edit"
           onPress={() => {
@@ -275,13 +276,13 @@ export function Other({ props }: { props: Props }) {
           alignSelf: "flex-start",
           paddingHorizontal: 12,
           paddingVertical: 7,
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           backgroundColor: theme.colors.surface2,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>{label}</Text>
+        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>{label}</Text>
       </Pressable>
     );
   }
@@ -297,14 +298,14 @@ export function Other({ props }: { props: Props }) {
         placeholderTextColor={theme.colors.foregroundMuted}
         onChangeText={setDraft}
         style={{
-          borderRadius: 8,
+          borderRadius: RADIUS.md,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: theme.colors.border,
           backgroundColor: theme.colors.surface1,
           color: theme.colors.foreground,
           paddingHorizontal: 10,
           paddingVertical: 8,
-          fontSize: 13,
+          fontSize: TEXT.sm,
           minHeight: 64,
         }}
       />
