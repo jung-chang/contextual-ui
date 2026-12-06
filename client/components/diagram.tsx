@@ -2,7 +2,8 @@ import { RADIUS, TEXT } from "../theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { Icon, Modal, ScrollView as SheetScrollView } from "@getpaseo/plugin/client/react-native";
 import React, { useMemo, useState } from "react";
-import { LayoutChangeEvent, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { LayoutChangeEvent, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "../ui-text";
 import { parseFlowchart, type Flowchart, type NodeShape } from "../../shared/diagram/flowchart";
 import {
   layoutFlowchart,

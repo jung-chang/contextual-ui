@@ -1,8 +1,9 @@
-import { RADIUS, TEXT } from "../theme";
+import { buttonStyle, buttonVariant, HEIGHT, inputStyle, RADIUS, TEXT } from "../theme";
 import { Icon, TextInput } from "@getpaseo/plugin/client/react-native";
 import { InlineMarkdown } from "../markdown";
 import React, { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "../ui-text";
 import { formMessage } from "../../shared/core/form";
 import type { Action, Scalar, UiNode, Value } from "../../shared/core/types";
 import {
@@ -232,6 +233,7 @@ export function Toggle({ props }: { props: Props }) {
   return (
     <Pressable
       accessibilityRole="switch"
+      accessibilityState={{ checked }}
       onPress={() => setValue(binding.name, !checked)}
       style={{
         flexDirection: "row",
@@ -241,16 +243,15 @@ export function Toggle({ props }: { props: Props }) {
         paddingVertical: 4,
       }}
     >
-      <Text style={{ color: theme.colors.foreground, fontSize: TEXT.sm, flex: 1 }}>{label}</Text>
+      <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500", flex: 1 }}>{label}</Text>
       <View
         style={{
-          width: 40,
-          height: 22,
+          width: 32,
+          height: 18,
           borderRadius: RADIUS.full,
-          backgroundColor: checked ? theme.colors.accent : theme.colors.surface2,
-          borderWidth: StyleSheet.hairlineWidth,
-          borderColor: checked ? theme.colors.accent : theme.colors.border,
-          padding: 2,
+          backgroundColor: checked ? theme.colors.primary : theme.colors.input,
+          borderWidth: 1,
+          borderColor: "transparent",
           justifyContent: "center",
           alignItems: checked ? "flex-end" : "flex-start",
         }}
@@ -260,7 +261,11 @@ export function Toggle({ props }: { props: Props }) {
             width: 16,
             height: 16,
             borderRadius: RADIUS.full,
-            backgroundColor: checked ? theme.colors.accentForeground : theme.colors.foregroundMuted,
+            backgroundColor: theme.dark
+              ? checked
+                ? theme.colors.primaryForeground
+                : theme.colors.foreground
+              : theme.colors.background,
           }}
         />
       </View>
@@ -282,10 +287,9 @@ export function Choice({ props }: { props: Props }) {
         style={{
           flexDirection: "row",
           flexWrap: "wrap",
-          gap: 6,
-          backgroundColor: theme.colors.surface2,
-          padding: 4,
-          borderRadius: RADIUS.md,
+          backgroundColor: theme.colors.muted,
+          padding: 3,
+          borderRadius: RADIUS.lg,
         }}
       >
         {options.map((opt, idx) => {
@@ -298,18 +302,22 @@ export function Choice({ props }: { props: Props }) {
               style={{
                 flex: 1,
                 minWidth: 72,
-                paddingHorizontal: 10,
-                paddingVertical: 6,
+                minHeight: HEIGHT.control - 2,
+                justifyContent: "center",
+                paddingHorizontal: 8,
                 borderRadius: RADIUS.md,
-                backgroundColor: active ? theme.colors.accent : "transparent",
+                borderWidth: 1,
+                borderColor: active && theme.dark ? theme.colors.input : "transparent",
+                backgroundColor: active ? (theme.dark ? theme.colors.inputSubtle : theme.colors.background) : "transparent",
                 alignItems: "center",
               }}
             >
               <Text
                 style={{
-                  color: active ? theme.colors.accentForeground : theme.colors.foreground,
+                  color: theme.colors.foreground,
+                  opacity: active ? 1 : 0.6,
                   fontSize: TEXT.xs,
-                  fontWeight: active ? "600" : "400",
+                  fontWeight: "500",
                 }}
               >
                 {itemText(opt)}
@@ -346,9 +354,9 @@ export function Radio({ props }: { props: Props }) {
                 gap: 10,
                 padding: 10,
                 borderRadius: RADIUS.md,
-                borderWidth: StyleSheet.hairlineWidth,
-                borderColor: theme.colors.border,
-                backgroundColor: theme.colors.surface2,
+                borderWidth: 1,
+                borderColor: active ? theme.colors.primary : theme.colors.border,
+                backgroundColor: theme.dark ? theme.colors.inputSubtle : theme.colors.background,
               }}
             >
               <View
@@ -356,8 +364,8 @@ export function Radio({ props }: { props: Props }) {
                   width: 16,
                   height: 16,
                   borderRadius: RADIUS.full,
-                  borderWidth: 1.5,
-                  borderColor: active ? theme.colors.accent : theme.colors.foregroundMuted,
+                  borderWidth: 1,
+                  borderColor: active ? theme.colors.primary : theme.colors.input,
                   alignItems: "center",
                   justifyContent: "center",
                   marginTop: 2,
@@ -490,9 +498,9 @@ export function ListEditor({ props }: { props: Props }) {
           style={{
             flex: 1,
             borderRadius: RADIUS.md,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: theme.colors.border,
-            backgroundColor: theme.colors.surface2,
+            borderWidth: 1,
+            borderColor: theme.colors.input,
+            backgroundColor: theme.colors.inputSubtle,
             color: theme.colors.foreground,
             paddingHorizontal: 10,
             paddingVertical: 6,
@@ -533,16 +541,7 @@ export function Input({ props }: { props: Props }) {
         onChangeText={(next) => setValue(binding.name, next)}
         placeholder={placeholder}
         placeholderTextColor={theme.colors.foregroundMuted}
-        style={{
-          borderRadius: RADIUS.md,
-          borderWidth: StyleSheet.hairlineWidth,
-          borderColor: theme.colors.border,
-          backgroundColor: theme.colors.surface2,
-          color: theme.colors.foreground,
-          paddingHorizontal: 10,
-          paddingVertical: 8,
-          fontSize: TEXT.sm,
-        }}
+        style={inputStyle(theme)}
       />
     </View>
   );
@@ -565,18 +564,7 @@ export function TextArea({ props }: { props: Props }) {
         onChangeText={(next) => setValue(binding.name, next)}
         placeholder={placeholder}
         placeholderTextColor={theme.colors.foregroundMuted}
-        style={{
-          minHeight: 72,
-          borderRadius: RADIUS.md,
-          borderWidth: StyleSheet.hairlineWidth,
-          borderColor: theme.colors.border,
-          backgroundColor: theme.colors.surface2,
-          color: theme.colors.foreground,
-          paddingHorizontal: 10,
-          paddingVertical: 8,
-          fontSize: TEXT.sm,
-          textAlignVertical: "top",
-        }}
+        style={[inputStyle(theme, false, true), { textAlignVertical: "top" }]}
       />
     </View>
   );
@@ -816,7 +804,9 @@ export function EditableTable({ props }: { props: Props }) {
                         paddingHorizontal: 6,
                         paddingVertical: 4,
                         borderRadius: RADIUS.sm,
-                        backgroundColor: theme.colors.surface2,
+                        borderWidth: 1,
+                        borderColor: theme.colors.input,
+                        backgroundColor: theme.colors.inputSubtle,
                       }}
                     />
                   </View>
@@ -834,15 +824,9 @@ export function EditableTable({ props }: { props: Props }) {
       </ScrollView>
       <Pressable
         onPress={() => setValue(binding.name, [...rows, blankRow(columns)])}
-        style={{
-          alignSelf: "flex-start",
-          paddingHorizontal: 10,
-          paddingVertical: 5,
-          borderRadius: RADIUS.md,
-          backgroundColor: theme.colors.surface2,
-        }}
+        style={[{ alignSelf: "flex-start" }, buttonStyle(theme, "outline").container]}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>+ Add row</Text>
+        <Text style={buttonStyle(theme, "outline").text}>+ Add row</Text>
       </Pressable>
     </View>
   );
@@ -851,7 +835,7 @@ export function EditableTable({ props }: { props: Props }) {
 export function Button({ props }: { props: Props }) {
   const { theme, run, queued } = useUiRuntime();
   const label = text(props.label);
-  const variant = text(props.variant) || "secondary";
+  const variant = buttonVariant(optionalText(props.variant));
   const rawIcon = optionalText(props.icon);
   const iconName = rawIcon ? resolveIconName(rawIcon) ?? rawIcon : null;
   const actions: Action[] = Array.isArray(props.action)
@@ -863,37 +847,21 @@ export function Button({ props }: { props: Props }) {
   const queueTexts = actions.flatMap((action) => (action.type === "queue" ? [action.text] : []));
   const isQueued = queueTexts.length > 0 && queueTexts.every((t) => queued(`queue:${t}`) !== null);
 
-  const bg =
-    variant === "primary"
-      ? theme.colors.accent
-      : variant === "destructive"
-        ? theme.colors.statusDanger
-        : theme.colors.surface2;
-  const fg =
-    variant === "primary" || variant === "destructive"
-      ? theme.colors.accentForeground
-      : theme.colors.foreground;
+  const look = buttonStyle(theme, variant, isQueued);
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: isQueued }}
       onPress={() => void run(actions)}
-      style={{
-        alignSelf: "flex-start",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 6,
-        paddingHorizontal: 12,
-        paddingVertical: 7,
-        borderRadius: RADIUS.md,
-        backgroundColor: bg,
-        borderWidth: StyleSheet.hairlineWidth,
-        borderColor: variant === "secondary" ? theme.colors.border : bg,
-      }}
+      style={({ pressed }) => [{ alignSelf: "flex-start" }, look.container, pressed ? { opacity: 0.8, transform: [{ translateY: 1 }] } : null]}
     >
-      {isQueued ? <Icon name="Check" size={14} color={fg} /> : iconName ? <Icon name={iconName} size={14} color={fg} /> : null}
-      <Text style={{ color: fg, fontSize: TEXT.xs, fontWeight: "500" }}>{label}</Text>
+      {isQueued ? (
+        <Icon name="Check" size={look.iconSize} color={look.iconColor} />
+      ) : iconName ? (
+        <Icon name={iconName} size={look.iconSize} color={look.iconColor} />
+      ) : null}
+      <Text style={look.text}>{label}</Text>
     </Pressable>
   );
 }
@@ -937,17 +905,9 @@ export function Form({ props }: { props: Props }) {
               void run([{ kind: "action", type: "send", text: msg }]);
             }
           }}
-          style={{
-            alignSelf: "flex-start",
-            paddingHorizontal: 14,
-            paddingVertical: 8,
-            borderRadius: RADIUS.md,
-            backgroundColor: theme.colors.accent,
-          }}
+          style={[{ alignSelf: "flex-start" }, buttonStyle(theme, "default").container]}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: TEXT.sm, fontWeight: "500" }}>
-            {submitLabel}
-          </Text>
+          <Text style={buttonStyle(theme, "default").text}>{submitLabel}</Text>
         </Pressable>
       )}
     </View>
@@ -965,16 +925,9 @@ export function FollowUps({ props }: { props: Props }) {
           key={idx}
           accessibilityRole="button"
           onPress={() => void run([{ kind: "action", type: "send", text: prompt }])}
-          style={{
-            paddingHorizontal: 10,
-            paddingVertical: 6,
-            borderRadius: RADIUS.full,
-            backgroundColor: theme.colors.surface2,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: theme.colors.border,
-          }}
+          style={buttonStyle(theme, "outline").container}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{prompt}</Text>
+          <Text style={buttonStyle(theme, "outline").text}>{prompt}</Text>
         </Pressable>
       ))}
     </View>
@@ -989,9 +942,9 @@ export function CheckBox({ checked }: { checked: boolean }) {
       style={{
         width: 16,
         height: 16,
-        borderRadius: RADIUS.sm,
-        borderWidth: 1.5,
-        borderColor: checked ? theme.colors.accent : theme.colors.foregroundMuted,
+        borderRadius: 4,
+        borderWidth: 1,
+        borderColor: checked ? theme.colors.primary : theme.colors.input,
         backgroundColor: checked ? theme.colors.accent : "transparent",
         alignItems: "center",
         justifyContent: "center",

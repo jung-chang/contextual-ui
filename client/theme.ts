@@ -168,8 +168,119 @@ export function toShadcnTheme(base: PluginTheme): ShadcnTheme {
   return theme;
 }
 
-/** Colors for untoned chart series, in the preset's order. */
+/**
+ * Colors for untoned chart series: the preset's chart-1..5, ordered so the first series has the most
+ * contrast on the card and neighbours differ (light: darkest first; dark: lightest first).
+ */
 export function chartPalette(theme: PluginTheme): readonly string[] {
-  const c = toShadcnTheme(theme).colors;
-  return [c.chart2, c.chart4, c.chart1, c.chart3, c.chart5];
+  const t = toShadcnTheme(theme);
+  const c = t.colors;
+  return t.dark ? [c.chart1, c.chart2, c.chart4, c.chart3, c.chart5] : [c.chart5, c.chart2, c.chart1, c.chart4, c.chart3];
+}
+
+export type ButtonVariant = "default" | "secondary" | "outline" | "ghost" | "destructive" | "link";
+
+/** Spec names to mira variants; "primary" is the spec's name for shadcn's default. */
+export function buttonVariant(raw: string | null | undefined): ButtonVariant {
+  switch ((raw ?? "").trim().toLowerCase()) {
+    case "primary":
+    case "default":
+      return "default";
+    case "secondary":
+      return "secondary";
+    case "ghost":
+      return "ghost";
+    case "destructive":
+    case "danger":
+      return "destructive";
+    case "link":
+      return "link";
+    default:
+      return "outline";
+  }
+}
+
+/** mira Button: h-7, px-2, gap-1, rounded-md, text-xs font-medium, 1px border (transparent unless outline). */
+export function buttonStyle(theme: ShadcnTheme, variant: ButtonVariant, selected = false) {
+  const c = theme.colors;
+  const look: Record<ButtonVariant, { bg: string; fg: string; border: string }> = {
+    default: { bg: c.primary, fg: c.primaryForeground, border: "transparent" },
+    secondary: { bg: c.secondary, fg: c.secondaryForeground, border: "transparent" },
+    outline: { bg: theme.dark ? c.inputSubtle : c.background, fg: c.foreground, border: c.border },
+    ghost: { bg: "transparent", fg: c.foreground, border: "transparent" },
+    destructive: { bg: c.destructiveSubtle, fg: c.destructive, border: "transparent" },
+    link: { bg: "transparent", fg: c.primary, border: "transparent" },
+  };
+  const l = look[variant];
+  const bg = selected && (variant === "outline" || variant === "ghost") ? c.muted : l.bg;
+  return {
+    container: {
+      flexDirection: "row" as const,
+      alignItems: "center" as const,
+      justifyContent: "center" as const,
+      gap: 4,
+      minHeight: HEIGHT.control,
+      paddingHorizontal: 8,
+      borderRadius: RADIUS.md,
+      borderWidth: 1,
+      borderColor: l.border,
+      backgroundColor: bg,
+    },
+    text: {
+      color: l.fg,
+      fontSize: TEXT.xs,
+      lineHeight: 18,
+      fontWeight: "500" as const,
+      textDecorationLine: variant === "link" ? ("underline" as const) : ("none" as const),
+    },
+    iconColor: l.fg,
+    iconSize: 14,
+  };
+}
+
+export type BadgeVariant = "default" | "secondary" | "destructive" | "outline";
+
+/** mira Badge: h-5, rounded-full, px-2, text-[0.625rem] font-medium. */
+export function badgeStyle(theme: ShadcnTheme, variant: BadgeVariant, toneColor?: string) {
+  const c = theme.colors;
+  const look: Record<BadgeVariant, { bg: string; fg: string; border: string }> = {
+    default: { bg: c.primary, fg: c.primaryForeground, border: "transparent" },
+    secondary: { bg: c.secondary, fg: c.secondaryForeground, border: "transparent" },
+    destructive: { bg: c.destructiveSubtle, fg: c.destructive, border: "transparent" },
+    outline: { bg: theme.dark ? c.inputSubtle : c.background, fg: toneColor ?? c.foreground, border: c.border },
+  };
+  const l = look[variant];
+  return {
+    container: {
+      flexDirection: "row" as const,
+      alignItems: "center" as const,
+      alignSelf: "flex-start" as const,
+      gap: 4,
+      height: HEIGHT.badge,
+      paddingHorizontal: 8,
+      borderRadius: RADIUS.full,
+      borderWidth: 1,
+      borderColor: l.border,
+      backgroundColor: l.bg,
+    },
+    text: { color: l.fg, fontSize: TEXT.xxs, fontWeight: "500" as const },
+    dotColor: toneColor ?? l.fg,
+  };
+}
+
+/** mira Input: h-7, rounded-md, border-input, bg-input/20 (dark /30), px-2, text-sm; focus uses ring. */
+export function inputStyle(theme: ShadcnTheme, focused = false, multiline = false) {
+  const c = theme.colors;
+  return {
+    minHeight: multiline ? 64 : HEIGHT.control,
+    paddingHorizontal: 8,
+    paddingVertical: multiline ? 6 : 2,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: focused ? c.ring : c.input,
+    backgroundColor: c.inputSubtle,
+    color: c.foreground,
+    fontSize: TEXT.sm,
+    ...(FONT_SANS ? { fontFamily: FONT_SANS } : {}),
+  };
 }

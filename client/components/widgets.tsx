@@ -1,7 +1,8 @@
 import { RADIUS, TEXT } from "../theme";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import React, { useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "../ui-text";
 import { hasOwnNumber } from "../../shared/logic/reply";
 import { useItemFeedback } from "./feedback";
 import { CheckBox } from "./inputs";

@@ -1,8 +1,9 @@
-import { RADIUS, TEXT } from "../theme";
+import { HEIGHT, RADIUS, TEXT, chartPalette } from "../theme";
 import { Icon, copyText, useToast } from "@getpaseo/plugin/client/react-native";
 import { InlineMarkdown } from "../markdown";
 import React, { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "../ui-text";
 import { calendarLayout, calendarStats, dayLabel, readDays } from "../../shared/logic/calendarMath";
 import { percentages, pieSlices } from "../../shared/logic/chartMath";
 import { buildTree, defaultExpanded, timelineEntries, visibleRows } from "../../shared/logic/content-model";
@@ -46,29 +47,23 @@ export function Table({ props }: { props: Props }) {
   return (
     <InTableContext.Provider value={true}>
       <ScrollView horizontal showsHorizontalScrollIndicator={!compact}>
-        <View
-          style={{
-            borderRadius: RADIUS.md,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: theme.colors.border,
-            overflow: "hidden",
-            minWidth: "100%",
-          }}
-        >
+        {/* mira Table: no frame; h-10 medium header, px-2 cells, border-b between rows, text-xs. */}
+        <View style={{ minWidth: "100%" }}>
           <View
             style={{
               flexDirection: "row",
-              backgroundColor: theme.colors.surface2,
-              borderBottomWidth: StyleSheet.hairlineWidth,
+              alignItems: "center",
+              minHeight: HEIGHT.tableHead,
+              borderBottomWidth: 1,
               borderBottomColor: theme.colors.border,
             }}
           >
             {columns.map((col, idx) => (
               <View
                 key={`${col}:${idx}`}
-                style={{ flex: 1, minWidth: 110, paddingHorizontal: 10, paddingVertical: 8 }}
+                style={{ flex: 1, minWidth: 110, paddingHorizontal: 8 }}
               >
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs, fontWeight: "500" }}>
+                <Text numberOfLines={1} style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>
                   {col}
                 </Text>
               </View>
@@ -87,8 +82,8 @@ export function Table({ props }: { props: Props }) {
               <View
                 key={rIdx}
                 style={{
-                  borderTopWidth: rIdx === 0 ? 0 : StyleSheet.hairlineWidth,
-                  borderTopColor: theme.colors.border,
+                  borderBottomWidth: rIdx === rows.length - 1 ? 0 : 1,
+                  borderBottomColor: theme.colors.border,
                 }}
               >
               <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -97,7 +92,7 @@ export function Table({ props }: { props: Props }) {
                   return (
                     <View
                       key={cIdx}
-                      style={{ flex: 1, minWidth: 110, paddingHorizontal: 10, paddingVertical: 8 }}
+                      style={{ flex: 1, minWidth: 110, padding: 8 }}
                     >
                       {isNode(cell) ? (
                         <RenderNode node={cell} />
@@ -120,216 +115,7 @@ export function Table({ props }: { props: Props }) {
   );
 }
 
-interface ParsedSeries {
-  name: string;
-  values: (number | null)[];
-  tone: Tone;
-}
-
-function parseChartSeries(raw: unknown): ParsedSeries[] {
-  if (Array.isArray(raw)) {
-    return [
-      {
-        name: "Value",
-        values: raw.map((v) => finiteNumber(v)),
-        tone: "info",
-      },
-    ];
-  }
-  if (isObject(raw)) {
-    const tones: Tone[] = ["info", "good", "warn", "bad", "neutral"];
-    return Object.entries(raw).map(([name, entry], idx) => {
-      if (Array.isArray(entry)) {
-        return {
-          name,
-          values: entry.map((v) => finiteNumber(v)),
-          tone: tones[idx % tones.length]!,
-        };
-      }
-      if (isObject(entry) && Array.isArray(entry.values)) {
-        return {
-          name,
-          values: entry.values.map((v) => finiteNumber(v)),
-          tone: tone(entry.tone as never),
-        };
-      }
-      return { name, values: [], tone: tones[idx % tones.length]! };
-    });
-  }
-  return [];
-}
-
-export function Chart({ props }: { props: Props }) {
-  const { theme } = useUiRuntime();
-  const chartType = text(props.type) || "bar";
-  const labels = list(props.labels).map((l) => text(l));
-  const series = useMemo(() => parseChartSeries(props.series), [props.series]);
-  const unit = optionalText(props.unit) ?? "";
-  const fmtVal = (v: number) => (unit ? `${formatNumber(v)} ${unit}`.trim() : formatNumber(v));
-
-  if (series.length === 0) return <ErrorLine message="Chart series is empty" />;
-
-  if (chartType === "pie" || chartType === "funnel") {
-    const first = series[0]!;
-    const slices = pieSlices(labels, first.values, 8);
-    const shares = percentages(slices.map((s) => s.value));
-    const maxVal = Math.max(1, ...slices.map((s) => s.value));
-    return (
-      <View style={{ gap: 8 }}>
-        {slices.map((slice, idx) => {
-          const pct = chartType === "funnel" ? Math.round((slice.value / maxVal) * 100) : shares[idx] ?? 0;
-          return (
-            <View key={`${slice.label}:${idx}`} style={{ gap: 4 }}>
-              <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{slice.label}</Text>
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
-                  {fmtVal(slice.value)} ({pct}%)
-                </Text>
-              </View>
-              <View
-                style={{
-                  height: 10,
-                  borderRadius: RADIUS.full,
-                  backgroundColor: theme.colors.surface2,
-                  overflow: "hidden",
-                }}
-              >
-                <View
-                  style={{
-                    width: `${Math.max(2, Math.min(100, pct))}%`,
-                    height: "100%",
-                    backgroundColor: toneColor(theme, first.tone),
-                    borderRadius: RADIUS.sm,
-                  }}
-                />
-              </View>
-            </View>
-          );
-        })}
-      </View>
-    );
-  }
-
-  if (chartType === "heatmap") {
-    const allNums = series.flatMap((s) => s.values.filter((v): v is number => v !== null));
-    const maxVal = Math.max(1, ...allNums);
-    return (
-      <ScrollView horizontal>
-        <View style={{ gap: 4 }}>
-          <View style={{ flexDirection: "row", gap: 4, paddingLeft: 80 }}>
-            {labels.map((l, idx) => (
-              <View key={idx} style={{ width: 54, alignItems: "center" }}>
-                <Text numberOfLines={1} style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
-                  {l}
-                </Text>
-              </View>
-            ))}
-          </View>
-          {series.map((row, rIdx) => (
-            <View key={rIdx} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-              <Text
-                numberOfLines={1}
-                style={{ width: 76, color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}
-              >
-                {row.name}
-              </Text>
-              {labels.map((_, cIdx) => {
-                const v = row.values[cIdx] ?? 0;
-                const intensity = Math.max(0.12, Math.min(1, v / maxVal));
-                return (
-                  <View
-                    key={cIdx}
-                    style={{
-                      width: 54,
-                      height: 28,
-                      borderRadius: RADIUS.sm,
-                      backgroundColor: theme.colors.surface2,
-                      borderWidth: StyleSheet.hairlineWidth,
-                      borderColor: theme.colors.border,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      opacity: v > 0 ? intensity : 0.4,
-                    }}
-                  >
-                    <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{formatNumber(v)}</Text>
-                  </View>
-                );
-              })}
-            </View>
-          ))}
-        </View>
-      </ScrollView>
-    );
-  }
-
-  const allValues = series.flatMap((s) => s.values.filter((v): v is number => v !== null));
-  const maxAbs = Math.max(1, ...allValues.map((v) => Math.abs(v)));
-
-  return (
-    <View style={{ gap: 10 }}>
-      {series.length > 1 ? (
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
-          {series.map((s, idx) => (
-            <View key={idx} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <View
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: RADIUS.full,
-                  backgroundColor: toneColor(theme, s.tone),
-                }}
-              />
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>{s.name}</Text>
-            </View>
-          ))}
-        </View>
-      ) : null}
-      <View style={{ gap: 8 }}>
-        {labels.map((label, lIdx) => (
-          <View key={`${label}:${lIdx}`} style={{ gap: 4 }}>
-            <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-              <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>{label}</Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: TEXT.xs }}>
-                {series
-                  .map((s) => {
-                    const v = s.values[lIdx];
-                    return v === null || v === undefined ? "—" : fmtVal(v);
-                  })
-                  .join(" / ")}
-              </Text>
-            </View>
-            <View style={{ gap: 3 }}>
-              {series.map((s, sIdx) => {
-                const v = s.values[lIdx] ?? 0;
-                const pct = Math.min(100, Math.max(2, Math.round((Math.abs(v) / maxAbs) * 100)));
-                return (
-                  <View
-                    key={sIdx}
-                    style={{
-                      height: series.length > 1 ? 7 : 9,
-                      borderRadius: RADIUS.sm,
-                      backgroundColor: theme.colors.surface2,
-                      overflow: "hidden",
-                    }}
-                  >
-                    <View
-                      style={{
-                        width: `${pct}%`,
-                        height: "100%",
-                        backgroundColor: toneColor(theme, s.tone),
-                        borderRadius: RADIUS.sm,
-                      }}
-                    />
-                  </View>
-                );
-              })}
-            </View>
-          </View>
-        ))}
-      </View>
-    </View>
-  );
-}
+export { Chart } from "./charts";
 
 export function Sparkline({ props }: { props: Props }) {
   const { theme } = useUiRuntime();
@@ -443,7 +229,8 @@ export function SegmentedBar({ props }: { props: Props }) {
     return [{ label: text(rec.label), value: val, tone: tone(rec.tone) }];
   });
   const shares = percentages(parts.map((p) => p.value));
-  const tones: Tone[] = ["info", "good", "warn", "bad", "neutral"];
+  const palette = chartPalette(theme);
+  const partColor = (t: Tone, idx: number) => (t === "neutral" ? palette[idx % palette.length]! : toneColor(theme, t));
 
   return (
     <View style={{ gap: 8 }}>
@@ -458,13 +245,13 @@ export function SegmentedBar({ props }: { props: Props }) {
         }}
       >
         {parts.map((part, idx) => {
-          const t = part.tone === "neutral" ? tones[idx % tones.length]! : part.tone;
+          const t = part.tone;
           return (
             <View
               key={idx}
               style={{
                 flex: Math.max(1, shares[idx] ?? 1),
-                backgroundColor: toneColor(theme, t),
+                backgroundColor: partColor(t, idx),
               }}
             />
           );
@@ -472,10 +259,10 @@ export function SegmentedBar({ props }: { props: Props }) {
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
         {parts.map((part, idx) => {
-          const t = part.tone === "neutral" ? tones[idx % tones.length]! : part.tone;
+          const t = part.tone;
           return (
             <View key={idx} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <View style={{ width: 8, height: 8, borderRadius: RADIUS.full, backgroundColor: toneColor(theme, t) }} />
+              <View style={{ width: 8, height: 8, borderRadius: RADIUS.full, backgroundColor: partColor(t, idx) }} />
               <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs }}>
                 {part.label}:{" "}
                 <Text style={{ color: theme.colors.foregroundMuted }}>

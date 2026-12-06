@@ -165,7 +165,7 @@ export const COMPONENTS = {
       { name: "unit", kind: "string", optional: true },
       { name: "stacked", kind: "boolean", optional: true },
     ],
-    summary: "series: numbers or {name: numbers | {values, tone}}; scatter: labels are the x values; heatmap: one series per row",
+    summary: "series: numbers or {name: numbers | {values, tone}}; leave tone out so series take the theme's chart colours; scatter: labels are the x values; heatmap: one series per row",
   },
   Sparkline: {
     group: "Data",
@@ -320,12 +320,12 @@ export const COMPONENTS = {
         name: "variant",
         kind: "enum",
         optional: true,
-        values: ["primary", "secondary", "destructive"],
+        values: ["primary", "secondary", "outline", "ghost", "destructive", "link"],
       },
       { name: "icon", kind: "string", optional: true },
     ],
     summary:
-      "no action sends its label as the user's reply; primary for the one main action, destructive for deleting or discarding; icon: lucide name",
+      "no action sends its label as the user's reply; primary for the one main action, outline (default) for the rest, ghost or link for minor ones, destructive for deleting or discarding; icon: lucide name",
   },
   Form: {
     group: "Inputs",

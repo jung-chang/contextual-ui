@@ -3,7 +3,8 @@ import { RADIUS, TEXT } from "../theme";
 // writes one entry into the chat's reply queue, which the next Send carries.
 import { Icon, TextInput } from "@getpaseo/plugin/client/react-native";
 import React, { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "../ui-text";
 import { commentText, editText } from "../../shared/logic/reply";
 import { optionalText, type Props } from "../../shared/logic/values";
 import { usePersistedState, useUiRuntime } from "../runtime";
@@ -194,9 +195,9 @@ function Editor({
           onChangeText={(next) => onChange({ ...fields, [field]: next })}
           style={{
             borderRadius: RADIUS.md,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: theme.colors.border,
-            backgroundColor: theme.colors.surface1,
+            borderWidth: 1,
+            borderColor: theme.colors.input,
+            backgroundColor: theme.colors.inputSubtle,
             color: theme.colors.foreground,
             paddingHorizontal: 8,
             paddingVertical: 6,
@@ -299,9 +300,9 @@ export function Other({ props }: { props: Props }) {
         onChangeText={setDraft}
         style={{
           borderRadius: RADIUS.md,
-          borderWidth: StyleSheet.hairlineWidth,
-          borderColor: theme.colors.border,
-          backgroundColor: theme.colors.surface1,
+          borderWidth: 1,
+          borderColor: theme.colors.input,
+          backgroundColor: theme.colors.inputSubtle,
           color: theme.colors.foreground,
           paddingHorizontal: 10,
           paddingVertical: 8,

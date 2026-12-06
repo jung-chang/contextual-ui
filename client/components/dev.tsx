@@ -3,7 +3,8 @@ import { Icon, TextInput, copyText as copyToClipboard, useToast } from "@getpase
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import { InlineMarkdown } from "../markdown";
 import React, { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "../ui-text";
 import { formatRatio, readBenchmark } from "../../shared/core/benchmark";
 import {
   coverageTone,

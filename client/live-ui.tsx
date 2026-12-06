@@ -4,7 +4,8 @@ import { openExternalUrl, usePaseo, type PluginTimelineItemProps } from "@getpas
 import { Icon, copyText, useRevealedText, useToast } from "@getpaseo/plugin/client/react-native";
 import { Markdown } from "@getpaseo/plugin/client/ui";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "./ui-text";
 import {
   collectLoads,
   compileStreaming,

@@ -1,16 +1,7 @@
 import { TEXT } from "../theme";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  Image,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { Image, Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Text } from "../ui-text";
 import { clampZoom, wheelFactor, zoomAt, type LightboxView } from "../../shared/logic/lightbox";
 
 type PointerLike = { clientX: number; clientY: number; button: number };

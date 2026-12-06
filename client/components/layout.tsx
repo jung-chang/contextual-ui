@@ -1,7 +1,8 @@
-import { RADIUS, TEXT } from "../theme";
+import { HEIGHT, RADIUS, TEXT } from "../theme";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import React, { useContext, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "../ui-text";
 import { finiteNumber, list, nodes, optionalText, text, type Props } from "../../shared/logic/values";
 import { isButtonLike, RenderNode, RenderNodes } from "../node-renderer";
 import { CardDepthContext, propsKey, usePersistedState, useUiRuntime } from "../runtime";
@@ -16,20 +17,21 @@ export function Card({ props }: { props: Props }) {
     <CardDepthContext.Provider value={depth + 1}>
       <View
         style={{
+          // mira Card: rounded-lg, bg-card, ring-1 ring-foreground/10, --card-spacing 4 (16px); nested cards sit on muted.
           borderRadius: RADIUS.lg,
-          borderWidth: StyleSheet.hairlineWidth,
-          borderColor: theme.colors.border,
-          backgroundColor: depth === 0 ? theme.colors.surface1 : theme.colors.surface2,
+          borderWidth: 1,
+          borderColor: theme.colors.ring10,
+          backgroundColor: depth === 0 ? theme.colors.card : theme.colors.muted,
           padding: compact ? 12 : 16,
-          gap: compact ? 10 : 12,
+          gap: compact ? 12 : 16,
         }}
       >
         {title !== null && title.trim() !== "" ? (
           <Text
             selectable
             style={{
-              color: theme.colors.foreground,
-              fontSize: depth === 0 ? 15 : 13.5,
+              color: theme.colors.cardForeground,
+              fontSize: TEXT.sm,
               fontWeight: "500",
             }}
           >
@@ -118,11 +120,13 @@ export function Tabs({ props }: { props: Props }) {
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View
           style={{
+            // mira TabsList: bg-muted, rounded-lg, p-[3px], h-8
             flexDirection: "row",
-            gap: 4,
-            borderBottomWidth: StyleSheet.hairlineWidth,
-            borderBottomColor: theme.colors.border,
-            paddingBottom: 6,
+            alignSelf: "flex-start",
+            height: HEIGHT.lg,
+            padding: 3,
+            borderRadius: RADIUS.lg,
+            backgroundColor: theme.colors.muted,
           }}
         >
           {labels.map((label, index) => {
@@ -131,19 +135,24 @@ export function Tabs({ props }: { props: Props }) {
               <Pressable
                 key={`${label}:${index}`}
                 accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
                 onPress={() => setSelected(index)}
                 style={{
-                  paddingHorizontal: 10,
-                  paddingVertical: 5,
+                  // mira TabsTrigger: rounded-md px-1.5, active bg-background (dark: bg-input/30 + border-input)
+                  justifyContent: "center",
+                  paddingHorizontal: 8,
                   borderRadius: RADIUS.md,
-                  backgroundColor: active ? theme.colors.surface2 : "transparent",
+                  borderWidth: 1,
+                  borderColor: active && theme.dark ? theme.colors.input : "transparent",
+                  backgroundColor: active ? (theme.dark ? theme.colors.inputSubtle : theme.colors.background) : "transparent",
                 }}
               >
                 <Text
                   style={{
-                    color: active ? theme.colors.foreground : theme.colors.foregroundMuted,
+                    color: theme.colors.foreground,
+                    opacity: active ? 1 : 0.6,
                     fontSize: TEXT.xs,
-                    fontWeight: active ? "600" : "400",
+                    fontWeight: "500",
                   }}
                 >
                   {label}

@@ -1,9 +1,10 @@
-import { RADIUS, TEXT } from "../theme";
+import { RADIUS, TEXT, badgeStyle } from "../theme";
 import { Icon as PaseoIcon, Modal, copyText, useToast } from "@getpaseo/plugin/client/react-native";
 import { ImageLightbox } from "./image-lightbox";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import React, { useContext, useEffect, useState } from "react";
-import { Image as RNImage, Platform, Pressable, StyleSheet, Text as RNText, View } from "react-native";
+import { Image as RNImage, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Text as RNText } from "../ui-text";
 import { keyValuePairs } from "../../shared/logic/content-model";
 import { parseListRows } from "../../shared/logic/explain-logic";
 import { resolveIconName } from "../../shared/logic/icons";
@@ -161,25 +162,16 @@ export function Badge({ props }: { props: Props }) {
   const inTable = useContext(InTableContext);
   const label = text(props.text);
   const t = tone(props.tone);
-  const color = t === "neutral" ? theme.colors.foregroundMuted : toneColor(theme, t);
+  // mira Badge: neutral = secondary, bad = destructive, other tones = outline with a tone dot.
+  const variant = t === "neutral" ? "secondary" : t === "bad" ? "destructive" : "outline";
+  const look = badgeStyle(theme, variant, variant === "outline" ? toneColor(theme, t) : undefined);
 
   return (
-    <View
-      style={{
-        alignSelf: "flex-start",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 5,
-        paddingHorizontal: inTable ? 6 : 8,
-        paddingVertical: 2,
-        borderRadius: RADIUS.full,
-        backgroundColor: theme.colors.surface2,
-        borderWidth: StyleSheet.hairlineWidth,
-        borderColor: t === "neutral" ? theme.colors.border : color,
-      }}
-    >
-      <View style={{ width: 6, height: 6, borderRadius: RADIUS.full, backgroundColor: color }} />
-      <RNText style={{ color, fontSize: TEXT.xs, fontWeight: "500" }}>{label}</RNText>
+    <View style={[look.container, inTable ? { paddingHorizontal: 6 } : null]}>
+      {variant === "outline" ? (
+        <View style={{ width: 6, height: 6, borderRadius: RADIUS.full, backgroundColor: look.dotColor }} />
+      ) : null}
+      <RNText style={look.text}>{label}</RNText>
     </View>
   );
 }

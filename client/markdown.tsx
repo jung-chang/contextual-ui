@@ -2,7 +2,8 @@ import { RADIUS, TEXT } from "./theme";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { openExternalUrl } from "@getpaseo/plugin/client";
 import React, { useMemo } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "./ui-text";
 import { parseInline, parseMarkdown, type Block, type Inline } from "../shared/diagram/markdown";
 
 export function MarkdownText({
