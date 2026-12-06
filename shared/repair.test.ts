@@ -31,7 +31,7 @@ describe("repairRequest", () => {
   it("lists each failing ```ui block for the agent", async () => {
     const reply = `Answer.\n\n\`\`\`ui\nCard("ok", [Text("fine")])\n\`\`\`\n\n\`\`\`ui\n${LINK_SPEC}\n\`\`\``;
     const request = await repairRequest(reply, noFiles);
-    expect(request).toMatch(/^\[genui\]/);
+    expect(request).toMatch(/^\[contextual-ui\]/);
     expect(request).toContain("Block 2:");
     expect(request).not.toContain("Block 1:");
     expect(request).toContain("`Link` is not a component");

@@ -50,7 +50,7 @@ type FileContent =
 type FileReader = (requested: string, maxBytes: number) => Promise<FileContent>;
 
 const AGENT_REFUSAL =
-  "only files in this agent's workspace, its thread storage, /tmp or a folder added in Generative UI settings can be loaded; copy the file to $BB_THREAD_STORAGE to show it";
+  "only files in this agent's workspace, its thread storage, /tmp or a folder added in Contextual UI settings can be loaded; copy the file to $BB_THREAD_STORAGE to show it";
 
 let extraRoots: readonly string[] = [];
 

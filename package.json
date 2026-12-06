@@ -1,24 +1,16 @@
 {
-  "name": "paseo-plugin-genui",
-  "version": "0.3.3",
-  "description": "Paseo plugin: agents answer with charts, diagrams, maps, plans and forms rendered inline in the chat.",
+  "name": "paseo-plugin-contextual-ui",
+  "version": "0.1.0",
+  "description": "Agents answer with charts, diagrams, maps, plans and forms chosen to fit the context, rendered inline in the chat.",
   "keywords": [
     "paseo",
     "paseo-plugin",
+    "contextual-ui",
     "generative-ui",
-    "inline-ui",
-    "charts",
-    "diagrams",
-    "maps"
+    "inline-ui"
   ],
-  "author": "anh-chu",
+  "author": "jung-chang",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/anh-chu/paseo-plugin-genui#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/anh-chu/paseo-plugin-genui.git"
-  },
-  "bugs": "https://github.com/anh-chu/paseo-plugin-genui/issues",
   "files": [
     "paseo-plugin.json",
     "OVERVIEW.md",

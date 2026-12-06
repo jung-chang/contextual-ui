@@ -57,19 +57,19 @@ export default function contribute(client: PluginClientContext) {
 
   client.addScreen({
     id: "gallery",
-    title: "Gen-UI Gallery",
+    title: "Contextual UI Gallery",
     Component: (props) => <GalleryScreen {...props} playAudio={playAudio} />,
   });
 
   client.addSidebarHeaderItem({
     id: "gallery",
-    title: "Gen-UI Gallery",
+    title: "Contextual UI Gallery",
     Component: GallerySidebarItem,
   });
 
   client.addWorkspacePanel({
     id: "gallery",
-    title: "Gen-UI Gallery",
+    title: "Contextual UI Gallery",
     icon: "LayoutGrid",
     context: "workspace",
     locations: ["workspace", "explorer"],
@@ -78,14 +78,14 @@ export default function contribute(client: PluginClientContext) {
 
   client.addSettingsScreen({
     id: "preferences",
-    title: "Generative UI",
+    title: "Contextual UI",
     icon: "LayoutGrid",
     Component: GenUiSettingsScreen,
   });
 
   client.addSlashCommand({
-    name: "genui",
-    description: "Enable Generative UI inline components for this agent",
+    name: "contextual-ui",
+    description: "Enable Contextual UI inline components for this agent",
     argumentHint: "[prompt]",
     context: "agent",
     async onSubmit({ args, paseo, agent }) {
@@ -97,8 +97,8 @@ export default function contribute(client: PluginClientContext) {
   });
 
   client.addSlashCommand({
-    name: "genui-demo",
-    description: "Insert a live interactive Gen-UI block into this chat",
+    name: "contextual-ui-demo",
+    description: "Insert a live interactive Contextual UI block into this chat",
     argumentHint: "[ComponentName]",
     context: "agent",
     async onSubmit({ args, rpc, agent }) {
@@ -110,8 +110,8 @@ export default function contribute(client: PluginClientContext) {
   });
 
   client.addSlashCommand({
-    name: "genui-gallery",
-    description: "Open the Gen-UI Gallery (86 components, 170+ examples)",
+    name: "contextual-ui-gallery",
+    description: "Open the Contextual UI Gallery (86 components, 170+ examples)",
     argumentHint: "",
     context: "workspace",
     onSubmit({ openScreen }) {
@@ -121,9 +121,9 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "open-gallery",
-    title: "Gen-UI: Open Component Gallery",
+    title: "Contextual UI: Open Component Gallery",
     icon: "LayoutGrid",
-    keywords: ["genui", "gallery", "charts", "diagrams", "ui"],
+    keywords: ["contextual-ui", "genui", "gallery", "charts", "diagrams", "ui"],
     context: "global",
     onSelect({ openScreen }) {
       openScreen({ screenId: "gallery" });
@@ -132,9 +132,9 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "open-workspace-gallery",
-    title: "Gen-UI: Open Gallery Panel in Workspace",
+    title: "Contextual UI: Open Gallery Panel in Workspace",
     icon: "LayoutGrid",
-    keywords: ["genui", "panel", "playground"],
+    keywords: ["contextual-ui", "genui", "panel", "playground"],
     context: "workspace",
     onSelect({ openPanel }) {
       openPanel("gallery");
@@ -143,9 +143,9 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "insert-demo",
-    title: "Gen-UI: Insert Interactive Demo Block",
+    title: "Contextual UI: Insert Interactive Demo Block",
     icon: "Sparkles",
-    keywords: ["genui", "demo", "ui"],
+    keywords: ["contextual-ui", "genui", "demo", "ui"],
     context: "agent",
     async onSelect({ rpc, agent }) {
       await rpc(appendDemoRpc, { agentId: agent.id });
@@ -154,9 +154,9 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "open-settings",
-    title: "Gen-UI: Open Settings",
+    title: "Contextual UI: Open Settings",
     icon: "Settings",
-    keywords: ["genui", "settings", "web lookups"],
+    keywords: ["contextual-ui", "genui", "settings", "web lookups"],
     context: "global",
     onSelect({ openSettings }) {
       openSettings("preferences");

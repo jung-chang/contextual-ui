@@ -143,7 +143,7 @@ export async function checkSpec(
     : { ok: false, report: `Fix before replying:\n${problems.join("\n")}\n\n${preview}` };
 }
 
-export const REPAIR_MARKER = "[genui]";
+export const REPAIR_MARKER = "[contextual-ui]";
 
 /** The follow-up that asks the agent to rewrite the ```ui blocks of `reply` that fail, or null when they all render. */
 export async function repairRequest(reply: string, load: Loader): Promise<string | null> {

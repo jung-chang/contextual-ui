@@ -31,7 +31,7 @@ export function GenUiSettingsScreen({ theme }: PluginSurfaceProps) {
       <SettingsSection title="Agent instructions">
         <SettingsCard>
           <SettingsSwitch
-            label="Automatically teach new agents Generative UI"
+            label="Automatically teach new agents Contextual UI"
             hint="Appends the 86-component ```ui and ```app reference to new agents' system prompt on creation."
             value={values.autoInstructions}
             onValueChange={(autoInstructions) => {

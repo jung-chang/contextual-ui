@@ -1,7 +1,7 @@
 {
-  "id": "genui",
-  "name": "Generative UI",
-  "description": "Agents answer with charts, diagrams, maps, plans and forms rendered inline in the chat.",
+  "id": "contextual-ui",
+  "name": "Contextual UI",
+  "description": "Agents answer with charts, diagrams, maps, plans and forms chosen to fit the context, rendered inline in the chat.",
   "icon": "assets/icon.png",
   "media": [
     "assets/screenshot-map.png",

@@ -1,4 +1,4 @@
-# Generative UI for Paseo
+# Contextual UI for Paseo
 
 **Agents answer with charts, diagrams, maps, plans, and forms rendered inline in the Paseo chat timeline.**
 
@@ -6,22 +6,16 @@
 
 ![A Plan with a comment, a queued choice and the reply pill in Paseo chat](assets/screenshot-chat.png)
 
-![Gen-UI Gallery with 88 components and 176 live examples](assets/screenshot-gallery.png)
+![Contextual UI Gallery with 88 components and 176 live examples](assets/screenshot-gallery.png)
 
 ![Interactive Playground in Paseo](assets/screenshot-playground.png)
 
-Ported from [ComicBit/bb-plugin-genui](https://github.com/ComicBit/bb-plugin-genui) (Apache-2.0) to Paseo's native timeline transformer, React Native surface, and daemon RPC architecture.
+Contextual UI is maintained by jung-chang. It is a modified fork of [anh-chu/paseo-plugin-genui](https://github.com/anh-chu/paseo-plugin-genui) (Apache-2.0), which was ported from [ComicBit/bb-plugin-genui](https://github.com/ComicBit/bb-plugin-genui) (Apache-2.0) to Paseo's native timeline transformer, React Native surface, and daemon RPC architecture.
 
 ## Install
 
 ```bash
-paseo plugin add git:anh-chu/paseo-plugin-genui
-```
-
-Or from npm:
-
-```bash
-paseo plugin add npm:paseo-plugin-genui
+paseo plugin add ~/dev/contextual-ui
 ```
 
 Requires Paseo 0.14.0 or later.
@@ -68,9 +62,9 @@ Cards can collect a reply before anything is sent. A button with `Queue(text)` a
 
 ## Slash commands & surfaces
 
-- `/genui [prompt]` — Teach an existing agent the Generative UI component language.
-- `/genui-demo [ComponentName]` — Insert a live interactive Gen-UI block into the current chat (e.g. `/genui-demo Decision` or `/genui-demo Map`).
-- `/genui-gallery` — Open the **Gen-UI Gallery** screen (176 examples across all 88 components, plus a live spec Playground).
+- `/contextual-ui [prompt]` — Teach an existing agent the Generative UI component language.
+- `/contextual-ui-demo [ComponentName]` — Insert a live interactive Gen-UI block into the current chat (e.g. `/contextual-ui-demo Decision` or `/contextual-ui-demo Map`).
+- `/contextual-ui-gallery` — Open the **Contextual UI Gallery** screen (176 examples across all 88 components, plus a live spec Playground).
 
 ## Develop
 
@@ -78,7 +72,7 @@ Cards can collect a reply before anything is sent. A button with `Queue(text)` a
 npm install
 npm run typecheck && npm test
 paseo plugin install .
-paseo plugin reload genui
+paseo plugin reload contextual-ui
 ```
 
 ## License
