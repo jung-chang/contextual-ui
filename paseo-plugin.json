@@ -1,13 +1,15 @@
 {
   "id": "contextual-ui",
   "name": "Contextual UI",
-  "description": "Agents answer with charts, diagrams, maps, plans and forms chosen to fit the context, rendered inline in the chat.",
+  "description": "Agents answer with the UI that fits the content: charts for data, claims marked by confidence, assumptions to confirm, plans, diagrams and forms, in a shadcn/ui style.",
   "icon": "assets/icon.png",
   "media": [
-    "assets/screenshot-map.png",
     "assets/screenshot-chat.png",
+    "assets/screenshot-claims.png",
+    "assets/screenshot-planning.png",
     "assets/screenshot-gallery.png",
-    "assets/screenshot-playground.png"
+    "assets/screenshot-playground.png",
+    "assets/screenshot-dark.png"
   ],
   "requirements": {
     "paseo": ">=0.14.0"

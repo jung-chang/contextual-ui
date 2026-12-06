@@ -393,11 +393,12 @@ export function Range({ props }: { props: Props }) {
     <View style={{ gap: 12 }}>
       {read.items.map((r, i) => {
         const inRange = r.actual === null ? null : r.actual >= r.low && r.actual <= r.high;
+        // The unit once, after the range: "3–7 weeks · likely 4".
         const summary = [
-          `${fmt(r.low)} – ${fmt(r.high)}`,
-          r.likely === null ? "" : `likely ${fmt(r.likely)}`,
-          r.actual === null ? "" : `actual ${fmt(r.actual)}`,
-          r.target === null ? "" : `target ${fmt(r.target)}`,
+          `${formatNumber(r.low)}–${fmt(r.high)}`,
+          r.likely === null ? "" : `likely ${formatNumber(r.likely)}`,
+          r.actual === null ? "" : `actual ${formatNumber(r.actual)}`,
+          r.target === null ? "" : `target ${formatNumber(r.target)}`,
         ].filter((s) => s !== "");
         return (
           <View key={i} style={{ gap: 4 }}>

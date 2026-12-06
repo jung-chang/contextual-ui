@@ -1,4 +1,4 @@
-import { RADIUS, TEXT } from "../theme";
+import { RADIUS, TEXT, buttonStyle } from "../theme";
 // Comments, inline edits and "Other…" boxes. None of them sends anything: each
 // writes one entry into the chat's reply queue, which the next Send carries.
 import { Icon, TextInput } from "@getpaseo/plugin/client/react-native";
@@ -273,17 +273,9 @@ export function Other({ props }: { props: Props }) {
       <Pressable
         accessibilityRole="button"
         onPress={() => setOpen(true)}
-        style={{
-          alignSelf: "flex-start",
-          paddingHorizontal: 12,
-          paddingVertical: 7,
-          borderRadius: RADIUS.md,
-          backgroundColor: theme.colors.surface2,
-          borderWidth: StyleSheet.hairlineWidth,
-          borderColor: theme.colors.border,
-        }}
+        style={[{ alignSelf: "flex-start" }, buttonStyle(theme, "outline").container]}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: TEXT.xs, fontWeight: "500" }}>{label}</Text>
+        <Text style={buttonStyle(theme, "outline").text}>{label}</Text>
       </Pressable>
     );
   }

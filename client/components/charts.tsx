@@ -247,11 +247,12 @@ function CartesianChart({
           const b = top(i + 1);
           if (a === null || b === null) continue;
           if (kind === "area") {
-            const x1 = cx(i);
-            const x2 = cx(i + 1);
-            const step = 2;
-            for (let x = x1; x < x2; x += step) {
-              const t = (x - x1) / (x2 - x1);
+            // Whole-pixel slices that meet without overlapping, so the translucent fill has no seams.
+            const x1 = Math.round(cx(i));
+            const x2 = Math.round(cx(i + 1));
+            for (let x = x1; x < x2; x += 2) {
+              const w = Math.min(2, x2 - x);
+              const t = (x + w / 2 - cx(i)) / (cx(i + 1) - cx(i));
               const yt = y(a + (b - a) * t);
               const yb = y(base(i) + (base(i + 1) - base(i)) * t);
               marks.push(
@@ -262,7 +263,7 @@ function CartesianChart({
                     position: "absolute",
                     left: x,
                     top: Math.min(yt, yb),
-                    width: Math.min(step, x2 - x) + 0.5,
+                    width: w,
                     height: Math.abs(yb - yt),
                     backgroundColor: colors[si],
                     opacity: 0.22,
@@ -358,8 +359,9 @@ function CartesianChart({
                     style={{
                       position: "absolute",
                       bottom: 0,
-                      left: -band,
-                      right: -band,
+                      // An explicit width: react-native-web ignores \`right\` on a Text with numberOfLines.
+                      left: -(band * labelEvery - band) / 2,
+                      width: band * labelEvery,
                       textAlign: "center",
                       color: active === i ? theme.colors.foreground : theme.colors.mutedForeground,
                       fontSize: TEXT.xxs,

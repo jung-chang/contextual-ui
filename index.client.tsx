@@ -85,7 +85,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addSlashCommand({
     name: "contextual-ui",
-    description: "Enable Contextual UI inline components for this agent",
+    description: "Teach this agent Contextual UI: charts, claims, assumptions and more",
     argumentHint: "[prompt]",
     context: "agent",
     async onSubmit({ args, paseo, agent }) {
@@ -111,7 +111,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addSlashCommand({
     name: "contextual-ui-gallery",
-    description: "Open the Contextual UI Gallery (86 components, 170+ examples)",
+    description: "Open the Contextual UI Gallery (92 components, 180+ examples)",
     argumentHint: "",
     context: "workspace",
     onSubmit({ openScreen }) {

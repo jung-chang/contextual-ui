@@ -1,13 +1,17 @@
 {
   "name": "paseo-plugin-contextual-ui",
-  "version": "0.1.0",
-  "description": "Agents answer with charts, diagrams, maps, plans and forms chosen to fit the context, rendered inline in the chat.",
+  "version": "0.2.0",
+  "description": "Paseo plugin: agents answer with the UI that fits the content (charts for data, claims by confidence, assumptions to confirm, plans, diagrams, forms), styled with a shadcn/ui preset.",
   "keywords": [
     "paseo",
     "paseo-plugin",
     "contextual-ui",
     "generative-ui",
-    "inline-ui"
+    "inline-ui",
+    "shadcn",
+    "charts",
+    "claude-code",
+    "ai-agents"
   ],
   "author": "jung-chang",
   "homepage": "https://github.com/jung-chang/contextual-ui#readme",
